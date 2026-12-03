@@ -15,13 +15,14 @@ From the project root:
 npm install
 Copy-Item .env.example server/.env
 Set-Location server
+New-Item -ItemType File -Path prisma/dev.db -Force | Out-Null
 npx prisma migrate dev
 npx prisma generate
 Set-Location ..
 npm run dev
 ```
 
-The server reads `server/.env`. The example sets `DATABASE_URL="file:./dev.db"`; Prisma resolves this SQLite path relative to `server/prisma/schema.prisma`, so the local database is `server/prisma/dev.db`.
+The server reads `server/.env`. The example sets `DATABASE_URL="file:./dev.db"`; Prisma resolves this SQLite path relative to `server/prisma/schema.prisma`, so the local database is `server/prisma/dev.db`. The `New-Item` step creates the empty SQLite file for a clean first migration.
 
 - Client: http://localhost:5173
 - API: http://localhost:3000
