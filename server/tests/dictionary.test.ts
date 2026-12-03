@@ -76,6 +76,7 @@ describe('GET /api/dictionary/search', () => {
       Accept: 'application/json',
       'User-Agent': 'NihongoQuick/1.0',
     })
+    expect(init.signal).toBeInstanceOf(AbortSignal)
   })
 
   it('returns 502 when upstream responds with an error status', async () => {

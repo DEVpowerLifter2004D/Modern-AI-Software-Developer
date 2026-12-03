@@ -48,3 +48,11 @@
 - **What I checked:** `npm run test:e2e` (1 passed), `npm test` (31 server + 11 client), client build.
 - **What was wrong / what I changed:** nothing in the tests; the one UI bug found was fixed in CSS, not by weakening a check.
 - **What I learned:** Role-based locators are what let a redesign pass unchanged.
+
+### 2026-12-03 – Security regression tests (QA draft)
+- **Goal:** each fix has a test that fails without it.
+- **Key prompt(s):** "Write regression tests for CORS, input limits and error responses."
+- **What the agent did:** `server/tests/security.test.ts` with 6 tests.
+- **What I checked:** ran the suite (37 pass), and reasoned that removing the CORS callback or the limits would fail the matching test.
+- **What was wrong / what I changed:** the oversized-body test initially asserted 400; the body parser returns 413, so the expectation was corrected to the real status.
+- **What I learned:** A regression test must assert the behaviour of the fix, including the exact status the framework produces.

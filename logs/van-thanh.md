@@ -48,3 +48,11 @@
 - **What I checked:** Tab order (skip link → 3 nav buttons → input), 3 px outline on each, `scrollWidth <= clientWidth` true, contrast 16.16 / 7.49 / 5.31 / 6.21.
 - **What was wrong / what I changed:** the active tab label disappeared on hover; fixed by excluding the active class from the hover rule.
 - **What I learned:** Accessibility checks find real defects, not just rubric items.
+
+### 2026-12-03 – Input limits and error responses (Reviewer draft)
+- **Goal:** stop oversized input and remove internals from error bodies.
+- **Key prompt(s):** "Bound every field, cap the body size, and return JSON errors without stacks."
+- **What the agent did:** max lengths in `validation.ts`, `express.json({limit:'16kb'})`, a JSON error handler in `app.ts`.
+- **What I checked:** the three limit tests (101 chars, 501 chars, 200 kB) and the malformed-JSON test asserting no `SyntaxError` in the body.
+- **What was wrong / what I changed:** the first limit values (100 / 100) were too tight for a definition; meaning was raised to 500 with the Product owner's rule.
+- **What I learned:** Error handling is part of the API contract; HTML errors break JSON clients.

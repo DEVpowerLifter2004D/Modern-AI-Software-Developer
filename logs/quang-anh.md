@@ -48,3 +48,11 @@
 - **What I checked:** read the CSS for hard-coded colours outside the token file; ran `npm run build --workspace=client`.
 - **What was wrong / what I changed:** a few `#fff` values remained for surfaces; they are neutral surface values, documented rather than silently kept.
 - **What I learned:** Tokens only help if new CSS cannot sneak in raw colours.
+
+### 2026-12-03 – CORS and dependency fixes (Security & DevOps draft)
+- **Goal:** close the CORS hole and remove the runtime advisory.
+- **Key prompt(s):** "Restrict CORS to CLIENT_URL and upgrade zod if the tests stay green."
+- **What the agent did:** `app.ts` CORS callback, zod 4 upgrade, `npm audit --omit=dev` step in CI.
+- **What I checked:** `npm audit --workspaces` before/after (6 → 5 dev-only), `npm audit --omit=dev` (0), CORS tests for allowed and unknown origins.
+- **What was wrong / what I changed:** the vitest/tinypool critical advisories cannot be fixed without Vite 6+, so they are recorded as accepted with a planned upgrade rather than silently ignored.
+- **What I learned:** `npm audit` counts dev tooling too; production audit is the number that matters for exposure.

@@ -56,3 +56,11 @@
 - **What I checked:** viewed all screenshots, read the diff for server changes (none), ran tests and E2E.
 - **What was wrong / what I changed:** the active nav tab became invisible on hover; the agent found it in a screenshot and fixed the hover selector.
 - **What I learned:** A screenshot catches styling bugs that unit tests never will.
+
+### 2026-12-03 – Lab07 security triage (Tech Lead draft)
+- **Goal:** find real security issues, not invent them, and keep the fixes small.
+- **Key prompt(s):** "Review this repo for injection, access control, secrets, CORS, validation and verbose errors; do not change code yet."
+- **What the agent did:** reported open CORS, unbounded zod strings, a fetch without timeout and Express' HTML stack-trace response; then fixed each at the root cause.
+- **What I checked:** read every diff, confirmed the CORS callback form, ran 37 server tests including 6 new security tests.
+- **What was wrong / what I changed:** `cors({ origin: allowedOrigins })` still allowed origin-less requests, so the callback form was required.
+- **What I learned:** An AI security review produces candidates; only a reproduced behaviour is a finding.

@@ -48,3 +48,11 @@
 - **What I checked:** compared both at 375 px; the list wraps the meaning away from its word, the card grid becomes one readable column.
 - **What was wrong / what I changed:** density was the only argument for the list; the PRD's small personal list makes density less important, so cards were chosen.
 - **What I learned:** A UI choice should cite a user flow, not a preference.
+
+### 2026-12-03 – Scope decision for security (Product draft)
+- **Goal:** state clearly what security applies to a single-user app.
+- **Key prompt(s):** "Which of the lab's security checks do not apply because PRD says single-user?"
+- **What the agent did:** documented authentication, password storage and ownership checks as not applicable, with the consequence of not exposing the API publicly.
+- **What I checked:** matched the statement against `docs/PRD.md` section 7 (Out of scope).
+- **What was wrong / what I changed:** the first draft implied the app was "secure"; softened to "no auth by design, do not expose publicly".
+- **What I learned:** An out-of-scope security control still needs its risk written down.

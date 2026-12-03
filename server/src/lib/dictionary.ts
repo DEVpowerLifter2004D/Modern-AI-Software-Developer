@@ -11,6 +11,9 @@ type JishoWord = { slug?: string; japanese?: JishoJapanese[]; senses?: JishoSens
 
 const JISHO_ENDPOINT = 'https://jisho.org/api/v1/search/words'
 
+// An upstream that never answers must not hold a request open forever.
+const JISHO_TIMEOUT_MS = 5000
+
 /**
  * Jisho returns `japanese` entries where a word can be missing (kana-only
  * results only carry a reading). Always fall back to the reading, then the slug.
@@ -45,6 +48,7 @@ export async function fetchJisho(keyword: string): Promise<DictionaryResult[]> {
       Accept: 'application/json',
       'User-Agent': 'NihongoQuick/1.0',
     },
+    signal: AbortSignal.timeout(JISHO_TIMEOUT_MS),
   })
 
   const contentType = response.headers.get('content-type') ?? ''

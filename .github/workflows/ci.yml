@@ -17,5 +17,14 @@ jobs:
       - run: npm ci
       - run: npm run lint --if-present
       - run: npm test
+      - run: npm audit --omit=dev --audit-level=high
       - run: npx playwright install --with-deps chromium
       - run: npm run test:e2e
+
+  security:
+    runs-on: ubuntu-latest
+    # Start non-required; make it a required check once findings are cleaned up.
+    container: semgrep/semgrep
+    steps:
+      - uses: actions/checkout@v4
+      - run: semgrep scan --config auto --error
