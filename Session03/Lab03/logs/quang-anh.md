@@ -7,7 +7,7 @@
 ### 2026-12-03 – Draft: US-02 Jisho response contract
 - **Goal:** Proposed responsibility: keep the Jisho integration using the backend proxy and make its response type match the provider's nested JSON.
 - **Key prompt(s):** User instruction to Codex: inspect the prepared US-02 plan and real response shape, change only the necessary type/rendering files, and leave checks for manual review. This is not attributed as Quang Anh's personal prompt.
-- **What the agent did:** Updated the server's Jisho item type to represent optional `japanese[]` entries containing `word` and `reading`. The existing proxy still uses `q`, `Accept`, `User-Agent`, and upstream status/content-type checks. Local story commit: `531e315`.
+- **What the agent did:** Updated the server's Jisho item type to represent optional `japanese[]` entries containing `word` and `reading`. The existing proxy still uses `q`, `Accept`, `User-Agent`, and upstream status/content-type checks. The change is on `feat/us-02-jisho-results`.
 - **What I checked:** Codex inspected the diff. No request to Jisho, automated test, build, lint, or manual API check was performed in this implementation turn. Quang Anh must record any personal checks separately.
 - **What was wrong / what I changed:** The old type described `word` and `reading` at the top level. Codex aligned it with the nested response; Quang Anh's personal contribution needs confirmation.
 - **What I learned:** Draft lesson: base provider types on the actual response contract and keep upstream failures from being parsed as valid JSON.

@@ -7,7 +7,6 @@ Implements US-04: filter the saved vocabulary list case-insensitively by word, r
 - Agent used: Codex, following the prepared US-04 plan. The user authorized implementation. Claude Code plan mode and human pair approval are not claimed; the Claude CLI was unauthenticated.
 - Key prompt / plan summary: reuse the loaded vocabulary array; add only a small client-side filter and no-match message; do not change API, schema, dependencies, or unrelated screens.
 - Branch: `feat/us-04-search-saved-vocabulary`.
-- Story commit: `a269350d3fe226a8cb5fa845a3d9cb9cab3da3e8`.
 
 ## How it was tested
 

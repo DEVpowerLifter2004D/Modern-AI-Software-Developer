@@ -7,7 +7,6 @@ Implements US-02: display Jisho's Japanese word and reading from `japanese[0]`, 
 - Agent used: Codex, following the prepared US-02 plan. The user authorized implementation. Claude Code plan mode and human pair approval are not claimed; the Claude CLI was unauthenticated.
 - Key prompt / plan summary: use the real nested Jisho response shape; make the smallest client/type correction; preserve the existing backend proxy and data model.
 - Branch: `feat/us-02-jisho-results`.
-- Story commit: `531e3155df426aa7e3cfd554163f10b99f63590e`.
 
 ## How it was tested
 

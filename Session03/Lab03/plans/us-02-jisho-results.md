@@ -1,6 +1,6 @@
 # Draft plan – US-02: Search Japanese–English vocabulary
 
-**Status:** Implemented in local commit `531e315` and integrated into the local submission branch. The user authorized implementation from this plan. Claude Code plan mode and pair review were not performed or claimed. Manual acceptance verification is pending.
+**Status:** Implemented on local branch `feat/us-02-jisho-results`. The user authorized implementation from this plan. Claude Code plan mode and pair review were not performed or claimed. Manual acceptance verification and PR review are pending.
 
 ## Baseline finding
 

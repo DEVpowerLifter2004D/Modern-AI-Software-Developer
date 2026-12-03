@@ -1,13 +1,13 @@
 ## What & why
 
-Lab03 submission for Nihongo Quick, based on the existing Lab02 branch. Includes US-02 Jisho result rendering and US-04 search over saved vocabulary, each implemented in its own local story branch and commit.
+Lab03 submission base for Nihongo Quick, based on the existing Lab02 branch. US-02 Jisho result rendering and US-04 saved-vocabulary search are implemented in separate local story branches and await human review before integration.
 
 ## How it was built
 
 - Agent used: Codex, following the two prepared plans and the user's authorization. Claude Code plan mode and a human pair approval are not claimed; the Claude CLI was unauthenticated.
-- US-02 branch commit: `531e3155df426aa7e3cfd554163f10b99f63590e`.
-- US-04 branch commit: `a269350d3fe226a8cb5fa845a3d9cb9cab3da3e8`.
-- The main Lab03 branch integrates the story commits locally. The story PR drafts are in `pr/`.
+- US-02 branch: `feat/us-02-jisho-results`.
+- US-04 branch: `feat/us-04-search-saved-vocabulary`.
+- Story PR drafts are in `pr/`; the submission branch remains their review base.
 
 ## Included changes
 
