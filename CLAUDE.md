@@ -35,3 +35,4 @@ cd server && npx prisma migrate dev  # apply DB schema changes
 - Never commit directly to `main`; never run `git push --force`.
 - Never read, print or commit `.env` files or secrets.
 - If something is unclear in the PRD, ask instead of guessing.
+- Giữ thay đổi nhỏ: một user story một branch một PR; không thêm thư viện không cần thiết.
