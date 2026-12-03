@@ -6,6 +6,12 @@ dist/
 build/
 coverage/
 
+# Local SQLite databases
+*.db
+*.db-journal
+*.sqlite
+*.sqlite3
+
 # Environment files
 .env
 .env.*
