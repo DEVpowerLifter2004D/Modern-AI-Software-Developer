@@ -7,8 +7,10 @@ dotenv.config()
 
 type JishoItem = {
   slug: string
-  word: string
-  reading?: string
+  japanese?: Array<{
+    word?: string
+    reading?: string
+  }>
   senses?: Array<{
     english_definitions?: string[]
   }>
