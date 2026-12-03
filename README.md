@@ -1,39 +1,54 @@
 # Nihongo Quick
 
-Japanese vocabulary learning app built with React + Vite + TypeScript (client) and Node.js + Express + TypeScript + Prisma + SQLite (server).
+Single-user Japanese vocabulary app with Jisho dictionary search, vocabulary CRUD, and a Quick Quiz. The current source uses React, Vite, TypeScript, Express, Prisma, and SQLite.
 
-## Setup
+## Requirements
 
-1. Install dependencies:
-   ```bash
-   npm install
-   ```
-2. Copy the environment example and fill in values:
-   ```bash
-   cp .env.example .env
-   ```
-3. Set up the database:
-   ```bash
-   cd server
-   npx prisma migrate dev --name init
-   npx prisma generate
-   cd ..
-   ```
-4. Run the app (client + server):
-   ```bash
-   npm run dev
-   ```
+- Node.js 22.13 or later
+- npm
 
-- Client: http://localhost:5173
-- Server: http://localhost:3000
+## Install and run (PowerShell)
 
-## Test
-```bash
-npm test
+From the project root:
+
+```powershell
+npm install
+Copy-Item .env.example server/.env
+Set-Location server
+New-Item -ItemType File -Path prisma/dev.db -Force | Out-Null
+npx prisma migrate dev
+npx prisma generate
+Set-Location ..
+npm run dev
 ```
 
-## Tech stack
-- React + Vite + TypeScript
-- Node.js + Express + TypeScript
-- Prisma ORM with SQLite
-- zod validation
+`server/.env` must contain `DATABASE_URL="file:./dev.db"`. Prisma resolves that path against `server/prisma/schema.prisma`, so the local database is `server/prisma/dev.db`. The empty file is ignored by Git. Do not put secrets in `.env.example`.
+
+- Client: http://localhost:5173
+- API: http://localhost:3000
+
+## Build, test, and lint
+
+```powershell
+npm run build --workspace=server
+npm run build --workspace=client
+npm test
+npm run lint
+```
+
+`npm test` runs the server Vitest tests. `npm run lint` runs ESLint over the client and server TypeScript source.
+
+## Database changes
+
+From `server/`, run `npx prisma migrate dev --name <change>` after editing `prisma/schema.prisma`. Keep migration SQL in Git; never commit local `.db` files.
+
+## Manual vocabulary CRUD checklist
+
+- [ ] Create a vocabulary entry and confirm it appears in the list.
+- [ ] Reload the app and confirm the entry remains in SQLite.
+- [ ] Open the entry by ID through `GET /api/vocab/:id`.
+- [ ] Edit the entry and confirm the updated values appear after reload.
+- [ ] Delete the entry and confirm it is absent after reload.
+- [ ] Submit empty required fields and confirm HTTP 400 with `{ "error": "..." }`.
+
+The teammate clone-and-run check required by Lab02 is still pending; record the teammate and actual result after it is performed.

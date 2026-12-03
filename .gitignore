@@ -8,6 +8,8 @@ coverage/
 .prisma/
 *.sqlite
 *.sqlite3
+*.db
+*.db-journal
 .DS_Store
 .vscode/
 .idea/

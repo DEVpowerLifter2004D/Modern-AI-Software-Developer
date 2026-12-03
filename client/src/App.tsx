@@ -45,12 +45,20 @@ function App() {
   }
 
   async function searchDict() {
-    if (!dictQuery.trim()) return
+    if (!dictQuery.trim()) {
+      setDictResults([])
+      return
+    }
     setDictLoading(true)
     try {
       const res = await fetch(
-        `https://jisho.org/api/v1/search/words?keyword=${encodeURIComponent(dictQuery)}`,
+        `/api/dictionary/search?q=${encodeURIComponent(dictQuery.trim())}`,
       )
+      if (!res.ok) {
+        setDictResults([])
+        setDictLoading(false)
+        return
+      }
       const json = await res.json()
       setDictResults(json.data || [])
     } catch {
@@ -146,13 +154,13 @@ function App() {
       <header style={styles.header}>
         <h1 style={styles.title}>Nihongo Quick</h1>
         <div style={styles.nav}>
-          <button onClick={() => setView('dict')} className={view === 'dict' ? styles.active : ''}>
+          <button onClick={() => setView('dict')} className={view === 'dict' ? 'active' : ''}>
             Tra từ
           </button>
-          <button onClick={() => setView('vocab')} className={view === 'vocab' ? styles.active : ''}>
+          <button onClick={() => setView('vocab')} className={view === 'vocab' ? 'active' : ''}>
             Từ vựng
           </button>
-          <button onClick={() => setView('quiz')} className={view === 'quiz' ? styles.active : ''}>
+          <button onClick={() => setView('quiz')} className={view === 'quiz' ? 'active' : ''}>
             Quick Quiz
           </button>
         </div>
@@ -287,7 +295,7 @@ function App() {
                       key={opt}
                       onClick={() => selectAnswer(opt)}
                       disabled={quizSelected !== null}
-                      className={quizSelected === opt ? styles.selected : ''}
+                      className={quizSelected === opt ? 'selected' : ''}
                       style={styles.option}
                     >
                       {opt}

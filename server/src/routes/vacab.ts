@@ -1,5 +1,5 @@
 import { Router } from 'express'
-import { prisma } from '../lib/prisma.js'
+import prisma from '../lib/prisma.js'
 import { vocabSchema } from '../lib/validation.js'
 
 export const vocabRouter = Router()
@@ -7,6 +7,15 @@ export const vocabRouter = Router()
 vocabRouter.get('/', async (_req, res) => {
   const items = await prisma.vocabulary.findMany({ orderBy: { createdAt: 'desc' } })
   res.json(items)
+})
+
+vocabRouter.get('/:id', async (req, res) => {
+  const item = await prisma.vocabulary.findUnique({ where: { id: req.params.id } })
+  if (!item) {
+    res.status(404).json({ error: 'Không tìm thấy từ' })
+    return
+  }
+  res.json(item)
 })
 
 vocabRouter.post('/', async (req, res) => {

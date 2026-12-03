@@ -1,38 +1,43 @@
-# Nihongo Quick
+# CLAUDE.md
 
-Japanese vocabulary learning app. Full spec: `docs/PRD.md`.
+## Project
+Nihongo Quick is a single-user Japanese–English dictionary, vocabulary CRUD, and quiz app. Product requirements: `docs/PRD.md` (team review pending).
 
-## Tech stack
-- Frontend: React + Vite + TypeScript (`/client`)
-- Backend: Node.js + Express + TypeScript (`/server`)
-- Database: Prisma ORM, SQLite locally (`server/prisma/schema.prisma`)
-- Tests: Vitest (unit), Supertest (API)
+## Stack
+- Client: React, Vite, TypeScript (`client/`)
+- Server: Node.js, Express, TypeScript (`server/`)
+- Persistence: Prisma ORM with SQLite (`server/prisma/schema.prisma`)
+- Validation: zod
 
 ## Commands
-```bash
-npm install            # install all workspaces
-npm run dev            # start client (5173) + server (3000)
-npm test               # unit + API tests
-npm run lint           # ESLint
-cd server && npx prisma migrate dev  # apply DB schema changes
+Run from the repository root unless noted:
+
+```powershell
+npm install
+npm run dev
+npm test
+npm run lint
+npm run build --workspace=server
+npm run build --workspace=client
 ```
 
+Database setup: copy `.env.example` to `server/.env`; from `server/`, create `prisma/dev.db`, then run `npx prisma migrate dev` and `npx prisma generate`.
+
 ## Project structure
-- `server/src/routes/` – one router per resource
-- `server/src/services/` – business logic (no Express objects here)
-- `client/src/pages/`, `client/src/components/`
-- `docs/` – PRD, API notes, reports
+- `client/src/` — React app
+- `server/src/` — Express API, routes, Prisma client, validation, and unit tests
+- `server/prisma/` — Prisma schema and committed migrations
+- `docs/` — problem statement and PRD
+- `logs/` — individual AI Engineering Logs
 
-## Conventions
-- TypeScript strict mode; no `any` unless explained in a comment.
-- Validate every request body with zod in the route.
-- Return errors as `{ "error": "<message>" }` with a correct HTTP status.
-- Name files in kebab-case; React components in PascalCase.
-
-## Workflow rules for the agent
-- For any change bigger than one file: **propose a plan first** and wait for approval.
-- Write or update tests with every feature; run `npm test` before saying you are done.
-- Never commit directly to `main`; never run `git push --force`.
-- Never read, print or commit `.env` files or secrets.
-- If something is unclear in the PRD, ask instead of guessing.
-- Giữ thay đổi nhỏ: một user story một branch một PR; không thêm thư viện không cần thiết.
+## Coding and workflow rules
+- Keep TypeScript strict; validate request bodies with zod and return JSON errors with the correct status.
+- Implement only requested requirements. Do not add unrelated features or dependencies.
+- Plan before implementation and verify each acceptance criterion; review the diff after each small change.
+- Use one user story per feature branch and pull request.
+- Never commit directly to `main` or force-push.
+- Never read, expose, or commit `.env` files, secrets, or local SQLite databases.
+- Use the Prisma client default export from `server/src/lib/prisma.ts`.
+- Route dictionary calls through the backend. Keep the frontend query parameter `q` aligned with the API; send Jisho `User-Agent` and `Accept` headers, check upstream status/content type, and do not parse HTML as JSON.
+- Use imports that match the project TypeScript/Vite module resolution; do not add `.tsx` to extensionless source imports.
+- Report only tests, reviews, and manual checks that actually occurred.
