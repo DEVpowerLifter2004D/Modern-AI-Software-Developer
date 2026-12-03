@@ -1,13 +1,13 @@
 # CLAUDE.md
 
 ## Project
-Nihongo Quick is a Japanese vocabulary learning app. Product notes are in `docs/`; a reviewed PRD is still needed.
+Nihongo Quick is a single-user Japanese–English dictionary, vocabulary CRUD, and quiz app. Product requirements: `docs/PRD.md` (team review pending).
 
 ## Stack
 - Client: React, Vite, TypeScript (`client/`)
-- Server: Express, TypeScript (`server/`)
-- Database: Prisma with SQLite (`server/prisma/schema.prisma`)
-- Request validation: zod
+- Server: Node.js, Express, TypeScript (`server/`)
+- Persistence: Prisma ORM with SQLite (`server/prisma/schema.prisma`)
+- Validation: zod
 
 ## Commands
 Run from the repository root unless noted:
@@ -16,27 +16,28 @@ Run from the repository root unless noted:
 npm install
 npm run dev
 npm test
+npm run lint
 npm run build --workspace=server
 npm run build --workspace=client
 ```
 
-For database setup, copy `.env.example` to `server/.env`, then run `npx prisma migrate dev` and `npx prisma generate` from `server/`. `npm run lint` is not configured.
+Database setup: copy `.env.example` to `server/.env`; from `server/`, create `prisma/dev.db`, then run `npx prisma migrate dev` and `npx prisma generate`.
 
 ## Project structure
 - `client/src/` — React app
-- `server/src/` — Express API, routes, and Prisma client
-- `server/prisma/` — schema and committed migrations
-- `docs/` — project notes and specifications
+- `server/src/` — Express API, routes, Prisma client, validation, and unit tests
+- `server/prisma/` — Prisma schema and committed migrations
+- `docs/` — problem statement and PRD
+- `logs/` — individual AI Engineering Logs
 
-## Conventions
-- Keep TypeScript strict and validate request bodies with zod.
-- Return API errors as JSON with an appropriate HTTP status.
-- Call external dictionary APIs through the backend with explicit `User-Agent` and `Accept` headers; reject non-JSON upstream responses.
-- Keep changes within the requested scope; do not add dependencies or product features without a requirement.
-- Propose a plan before changes spanning multiple files.
-
-## Git and safety
-- Work on a feature branch and open a pull request; never commit directly to `main` or force-push.
-- Never read or commit `.env` files, secrets, or local SQLite databases.
-- Review the diff and report only checks actually performed.
-- Keep one user story per branch and pull request.
+## Coding and workflow rules
+- Keep TypeScript strict; validate request bodies with zod and return JSON errors with the correct status.
+- Implement only requested requirements. Do not add unrelated features or dependencies.
+- Plan before implementation and verify each acceptance criterion; review the diff after each small change.
+- Use one user story per feature branch and pull request.
+- Never commit directly to `main` or force-push.
+- Never read, expose, or commit `.env` files, secrets, or local SQLite databases.
+- Use the Prisma client default export from `server/src/lib/prisma.ts`.
+- Route dictionary calls through the backend. Keep the frontend query parameter `q` aligned with the API; send Jisho `User-Agent` and `Accept` headers, check upstream status/content type, and do not parse HTML as JSON.
+- Use imports that match the project TypeScript/Vite module resolution; do not add `.tsx` to extensionless source imports.
+- Report only tests, reviews, and manual checks that actually occurred.

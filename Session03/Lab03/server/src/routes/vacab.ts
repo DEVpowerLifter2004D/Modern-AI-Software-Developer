@@ -9,6 +9,15 @@ vocabRouter.get('/', async (_req, res) => {
   res.json(items)
 })
 
+vocabRouter.get('/:id', async (req, res) => {
+  const item = await prisma.vocabulary.findUnique({ where: { id: req.params.id } })
+  if (!item) {
+    res.status(404).json({ error: 'Không tìm thấy từ' })
+    return
+  }
+  res.json(item)
+})
+
 vocabRouter.post('/', async (req, res) => {
   const parsed = vocabSchema.safeParse(req.body)
   if (!parsed.success) {
