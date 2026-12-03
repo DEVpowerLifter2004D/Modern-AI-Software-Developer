@@ -10,6 +10,17 @@ type Vocab = {
 
 type View = 'dict' | 'vocab' | 'quiz'
 
+type JishoItem = {
+  slug: string
+  japanese?: Array<{
+    word?: string
+    reading?: string
+  }>
+  senses?: Array<{
+    english_definitions?: string[]
+  }>
+}
+
 const API_BASE = '/api/vocab'
 
 function App() {
@@ -17,7 +28,7 @@ function App() {
 
   // Dictionary (Jisho)
   const [dictQuery, setDictQuery] = useState('')
-  const [dictResults, setDictResults] = useState<any[]>([])
+  const [dictResults, setDictResults] = useState<JishoItem[]>([])
   const [dictLoading, setDictLoading] = useState(false)
 
   // Vocab CRUD
@@ -186,24 +197,31 @@ function App() {
               <p>Đang tra cứu...</p>
             ) : dictResults.length > 0 ? (
               <ul style={styles.list}>
-                {dictResults.slice(0, 8).map((item) => (
-                  <li key={item.slug} style={styles.listItem}>
-                    <strong style={styles.word}>{item.word}</strong>{' '}
-                    {item.reading ? ` <em>(${item.reading})</em>` : null}
-                    <p style={styles.meaning}>{item.senses?.[0]?.english_definitions?.[0] || ''}</p>
-                    <button
-                      onClick={() => {
-                        setView('vocab')
-                        setVocabWord(item.word)
-                        setVocabReading(item.reading || '')
-                        setVocabMeaning(item.senses?.[0]?.english_definitions?.[0] || '')
-                      }}
-                      style={styles.button}
-                    >
-                      Lưu vào từ vựng
-                    </button>
-                  </li>
-                ))}
+                {dictResults.slice(0, 8).map((item) => {
+                  const japanese = item.japanese?.[0]
+                  const word = japanese?.word || item.slug
+                  const reading = japanese?.reading
+                  const meaning = item.senses?.[0]?.english_definitions?.[0] || ''
+
+                  return (
+                    <li key={item.slug} style={styles.listItem}>
+                      <strong style={styles.word}>{word}</strong>{' '}
+                      {reading ? ` <em>(${reading})</em>` : null}
+                      <p style={styles.meaning}>{meaning}</p>
+                      <button
+                        onClick={() => {
+                          setView('vocab')
+                          setVocabWord(word)
+                          setVocabReading(reading || '')
+                          setVocabMeaning(meaning)
+                        }}
+                        style={styles.button}
+                      >
+                        Lưu vào từ vựng
+                      </button>
+                    </li>
+                  )
+                })}
               </ul>
             ) : dictQuery ? (
               <p>Không tìm thấy từ.</p>
