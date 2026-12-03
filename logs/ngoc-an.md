@@ -40,3 +40,11 @@
 - **What I checked:** ran `npm test` (server all pass, client 11) and confirmed the tests fail when the rule is removed by reading the assertions.
 - **What was wrong / what I changed:** the option test initially asserted exact order, which would be flaky because options are shuffled; changed to set-based assertions.
 - **What I learned:** Shuffled output needs membership assertions, not order assertions.
+
+### 2026-12-03 – Regression check after the UI change (QA draft)
+- **Goal:** make sure the new markup did not break the tested user flow.
+- **Key prompt(s):** "Run the Lab04 E2E against the new UI; keep role and label locators."
+- **What the agent did:** no test changes were needed; the E2E still passes.
+- **What I checked:** `npm run test:e2e` (1 passed), `npm test` (31 server + 11 client), client build.
+- **What was wrong / what I changed:** nothing in the tests; the one UI bug found was fixed in CSS, not by weakening a check.
+- **What I learned:** Role-based locators are what let a redesign pass unchanged.

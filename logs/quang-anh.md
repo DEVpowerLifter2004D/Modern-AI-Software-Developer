@@ -40,3 +40,11 @@
 - **What I checked:** read the route; confirmed score ids are looked up in the database and unknown ids are ignored rather than trusted.
 - **What was wrong / what I changed:** `GET /api/quiz` returns `correctMeaning` to the browser. Accepted for a single-user app but recorded as a trade-off in the PR.
 - **What I learned:** Returning an answer key is a product decision, not automatically a bug.
+
+### 2026-12-03 – Design tokens and static build (Security & DevOps draft)
+- **Goal:** keep colours and spacing in one place and confirm the build still works.
+- **Key prompt(s):** "Put colours, font sizes and spacing in tokens.css and use only those tokens."
+- **What the agent did:** `client/src/styles/tokens.css`, `app.css`, imports in `main.tsx`; removed the inline style object.
+- **What I checked:** read the CSS for hard-coded colours outside the token file; ran `npm run build --workspace=client`.
+- **What was wrong / what I changed:** a few `#fff` values remained for surfaces; they are neutral surface values, documented rather than silently kept.
+- **What I learned:** Tokens only help if new CSS cannot sneak in raw colours.

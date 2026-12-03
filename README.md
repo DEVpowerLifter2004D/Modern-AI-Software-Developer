@@ -52,3 +52,23 @@ From `server/`, run `npx prisma migrate dev --name <change>` after editing `pris
 - [ ] Submit empty required fields and confirm HTTP 400 with `{ "error": "..." }`.
 
 The teammate clone-and-run check required by Lab02 is still pending; record the teammate and actual result after it is performed.
+
+## Team roles (rotation after Session 06 — for team confirmation)
+
+| Member | Starting role | Role after Session 06 |
+|---|---|---|
+| Tiến Duy | Tech Lead | QA/Test Lead |
+| Thanh Nguyên | Product/Spec Owner | Tech Lead |
+| Quang Anh | Security & DevOps Lead | Product/Spec Owner |
+| Văn Thành | Reviewer | Security & DevOps Lead |
+| Ngọc An | QA/Test Lead | Reviewer |
+
+These roles are a proposal for the team to confirm and update, not a record of confirmed agreement.
+
+## Documentation
+
+- `docs/PRD.md` – product requirements and acceptance criteria
+- `docs/lab04-testing.md` – test setup, red/green evidence and the weak-test fix
+- `docs/automations.md` – agent command, subagent and MCP configuration
+- `docs/lab06-ui.md` – UI options, design tokens, accessibility and MVP checkpoint
+- `docs/ui/` – UI option and final-app screenshots

@@ -40,3 +40,11 @@
 - **What I checked:** read the JSX; ran the client tests (11 pass) and the build.
 - **What was wrong / what I changed:** the old version advanced to the next question before the user could read the correction; the new flow keeps the correct answer visible for 900 ms.
 - **What I learned:** Feedback timing is part of the UX requirement, not a detail.
+
+### 2026-12-03 – Accessibility and responsive review (Reviewer draft)
+- **Goal:** verify the new layout at 375 px and with the keyboard only.
+- **Key prompt(s):** "Check Tab order, focus visibility, labels and contrast, and fix what is broken."
+- **What the agent did:** added a skip link, focus-visible outline, and a mobile media query; measured the results with Playwright.
+- **What I checked:** Tab order (skip link → 3 nav buttons → input), 3 px outline on each, `scrollWidth <= clientWidth` true, contrast 16.16 / 7.49 / 5.31 / 6.21.
+- **What was wrong / what I changed:** the active tab label disappeared on hover; fixed by excluding the active class from the hover rule.
+- **What I learned:** Accessibility checks find real defects, not just rubric items.

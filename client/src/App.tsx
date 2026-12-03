@@ -242,91 +242,113 @@ function App() {
   const currentQuestion = quizQuestions[quizIndex]
 
   return (
-    <div style={styles.page}>
-      <header style={styles.header}>
-        <h1 style={styles.title}>Nihongo Quick</h1>
-        <div style={styles.nav}>
-          <button type="button" onClick={() => setView('dict')} aria-pressed={view === 'dict'}>
+    <div className="app">
+      <a className="skip-link" href="#main">
+        Bỏ qua điều hướng
+      </a>
+
+      <header className="app__header">
+        <h1 className="brand">
+          Nihongo <span className="brand__accent">Quick</span>
+        </h1>
+        <nav className="nav" aria-label="Điều hướng chính">
+          <button
+            type="button"
+            className={view === 'dict' ? 'nav__item nav__item--active' : 'nav__item'}
+            aria-current={view === 'dict' ? 'page' : undefined}
+            onClick={() => setView('dict')}
+          >
             Tra từ
           </button>
-          <button type="button" onClick={() => setView('vocab')} aria-pressed={view === 'vocab'}>
+          <button
+            type="button"
+            className={view === 'vocab' ? 'nav__item nav__item--active' : 'nav__item'}
+            aria-current={view === 'vocab' ? 'page' : undefined}
+            onClick={() => setView('vocab')}
+          >
             Từ vựng
           </button>
-          <button type="button" onClick={() => setView('quiz')} aria-pressed={view === 'quiz'}>
+          <button
+            type="button"
+            className={view === 'quiz' ? 'nav__item nav__item--active' : 'nav__item'}
+            aria-current={view === 'quiz' ? 'page' : undefined}
+            onClick={() => setView('quiz')}
+          >
             Quick Quiz
           </button>
-        </div>
+        </nav>
       </header>
 
-      <main style={styles.main}>
+      <main className="main" id="main">
         {view === 'dict' && (
-          <section style={styles.card}>
-            <h2>Tra từ điển (Jisho)</h2>
+          <section className="panel">
+            <h2 className="panel__title">Tra từ điển (Jisho)</h2>
+
             <form
-              style={styles.row}
+              className="form-row"
               onSubmit={(e) => {
                 e.preventDefault()
                 searchDict()
               }}
             >
-              <label htmlFor="dict-query" style={styles.label}>
+              <label className="field" htmlFor="dict-query">
                 Từ khóa tra từ điển
                 <input
                   id="dict-query"
-                  style={styles.input}
+                  className="input"
                   value={dictQuery}
                   onChange={(e) => setDictQuery(e.target.value)}
                   placeholder="Nhập từ tiếng Nhật hoặc tiếng Anh"
                 />
               </label>
-              <button type="submit" disabled={dictLoading} style={styles.button}>
+              <button type="submit" className="button" disabled={dictLoading}>
                 {dictLoading ? 'Đang tra...' : 'Tra'}
               </button>
             </form>
 
             {dictError && (
-              <p role="alert" style={styles.hint}>
+              <p role="alert" className="alert">
                 {dictError}
               </p>
             )}
 
             {saveError && (
-              <p role="alert" style={styles.hint}>
+              <p role="alert" className="alert">
                 {saveError}
               </p>
             )}
 
             {dictLoading ? (
-              <p>Đang tra cứu...</p>
+              <p className="search-status">Đang tra cứu...</p>
             ) : dictResults.length > 0 ? (
-              <ul style={styles.list}>
+              <ul className="result-list">
                 {dictResults.slice(0, 8).map((item) => (
-                  <li key={item.slug} style={styles.listItem}>
+                  <li key={item.slug} className="result-card">
                     <div>
-                      <strong style={styles.word}>{item.word}</strong>{' '}
-                      {item.reading ? <em>({item.reading})</em> : null}
-                      <p style={styles.meaning}>{item.meanings[0] ?? ''}</p>
+                      <strong className="word">{item.word}</strong>
+                      {item.reading ? <span className="reading"> ({item.reading})</span> : null}
+                      <p className="meaning">{item.meanings[0] ?? ''}</p>
                     </div>
-                    <button type="button" onClick={() => startSavingResult(item)} style={styles.button}>
+                    <button type="button" className="button" onClick={() => startSavingResult(item)}>
                       Lưu vào từ vựng
                     </button>
                   </li>
                 ))}
               </ul>
             ) : searched ? (
-              <p>Không tìm thấy từ.</p>
+              <p className="search-status">Không tìm thấy từ.</p>
             ) : (
-              <p>Nhập từ để tra cứu.</p>
+              <p className="search-status">Nhập từ để tra cứu.</p>
             )}
           </section>
         )}
 
         {view === 'vocab' && (
-          <section style={styles.card}>
-            <h2>Quản lý từ vựng</h2>
+          <section className="panel">
+            <h2 className="panel__title">Quản lý từ vựng</h2>
 
             {saveError && (
-              <p role="alert" style={styles.hint}>
+              <p role="alert" className="alert">
                 {saveError}
               </p>
             )}
@@ -336,125 +358,127 @@ function App() {
                 e.preventDefault()
                 saveVocab()
               }}
-              style={styles.form}
+              className="form-row"
             >
-              <label htmlFor="vocab-word" style={styles.label}>
+              <label className="field" htmlFor="vocab-word">
                 Từ (Kanji)
                 <input
                   id="vocab-word"
-                  style={styles.input}
+                  className="input"
                   value={vocabWord}
                   onChange={(e) => setVocabWord(e.target.value)}
                   placeholder="学生"
                 />
               </label>
-              <label htmlFor="vocab-reading" style={styles.label}>
+              <label className="field" htmlFor="vocab-reading">
                 Phát âm (kana)
                 <input
                   id="vocab-reading"
-                  style={styles.input}
+                  className="input"
                   value={vocabReading}
                   onChange={(e) => setVocabReading(e.target.value)}
                   placeholder="がくせい"
                 />
               </label>
-              <label htmlFor="vocab-meaning" style={styles.label}>
+              <label className="field" htmlFor="vocab-meaning">
                 Nghĩa
                 <input
                   id="vocab-meaning"
-                  style={styles.input}
+                  className="input"
                   value={vocabMeaning}
                   onChange={(e) => setVocabMeaning(e.target.value)}
                   placeholder="student"
                 />
               </label>
-              <button type="submit" style={styles.button}>
+              <button type="submit" className="button">
                 {editingId ? 'Cập nhật' : 'Thêm'}
               </button>
               {editingId && (
                 <button
                   type="button"
+                  className="button button--ghost"
                   onClick={() => {
                     setEditingId(null)
                     setVocabWord('')
                     setVocabReading('')
                     setVocabMeaning('')
                   }}
-                  style={styles.ghost}
                 >
                   Hủy
                 </button>
               )}
             </form>
 
-            <label htmlFor="vocab-search" style={styles.label}>
+            <label className="field" htmlFor="vocab-search">
               Tìm trong từ vựng đã lưu
               <input
                 id="vocab-search"
-                style={styles.input}
+                className="input"
                 value={vocabQuery}
                 onChange={(e) => setVocabQuery(e.target.value)}
                 placeholder="Từ, cách đọc hoặc nghĩa"
               />
             </label>
 
-            <ul style={styles.list}>
+            <ul className="vocab-grid">
               {filteredVocabs.map((v) => (
-                <li key={v.id} style={styles.listItem}>
+                <li key={v.id} className="vocab-card">
                   <div>
-                    <strong>{v.word}</strong> {v.reading ? <em>({v.reading})</em> : null}
-                    <p style={styles.meaning}>{v.meaning}</p>
+                    <strong className="word">{v.word}</strong>
+                    {v.reading ? <span className="reading"> ({v.reading})</span> : null}
+                    <p className="meaning">{v.meaning}</p>
                   </div>
-                  <div style={styles.actions}>
-                    <button type="button" onClick={() => editVocab(v)} style={styles.ghost}>
+                  <div className="card-actions">
+                    <button type="button" className="button button--ghost" onClick={() => editVocab(v)}>
                       Sửa
                     </button>
-                    <button type="button" onClick={() => deleteVocab(v.id)} style={styles.danger}>
+                    <button type="button" className="button button--danger" onClick={() => deleteVocab(v.id)}>
                       Xóa
                     </button>
                   </div>
                 </li>
               ))}
-              {vocabs.length === 0 && <p style={styles.empty}>Chưa có từ vựng nào.</p>}
-              {vocabs.length > 0 && filteredVocabs.length === 0 && (
-                <p style={styles.empty}>Không có từ nào khớp với tìm kiếm.</p>
-              )}
             </ul>
+            {vocabs.length === 0 && <p className="empty">Chưa có từ vựng nào.</p>}
+            {vocabs.length > 0 && filteredVocabs.length === 0 && (
+              <p className="empty">Không có từ nào khớp với tìm kiếm.</p>
+            )}
           </section>
         )}
 
         {view === 'quiz' && (
-          <section style={styles.card}>
-            <h2>Quick Quiz</h2>
+          <section className="panel">
+            <h2 className="panel__title">Quick Quiz</h2>
 
             {quizError && (
-              <p role="alert" style={styles.hint}>
+              <p role="alert" className="alert">
                 {quizError}
               </p>
             )}
 
-            {quizLoading && <p>Đang tải câu hỏi...</p>}
+            {quizLoading && <p className="search-status">Đang tải câu hỏi...</p>}
 
             {!quizLoading && quizResult && (
               <>
-                <p>
+                <p className="score">
                   Bạn đạt {quizResult.score} / {quizResult.total} điểm.
                 </p>
-                <ul style={styles.list}>
+                <ul className="result-review">
                   {quizResult.results.map((row) => (
-                    <li key={row.id} style={styles.listItem}>
-                      <div>
-                        <strong>{row.word}</strong>
-                        <p style={styles.meaning}>
-                          {row.correct
-                            ? 'Trả lời đúng'
-                            : `Sai — đáp án đúng: ${row.correctMeaning}`}
-                        </p>
-                      </div>
+                    <li
+                      key={row.id}
+                      className={
+                        row.correct ? 'result-review__row' : 'result-review__row result-review__row--wrong'
+                      }
+                    >
+                      <strong>{row.word}</strong>
+                      <p className="meaning">
+                        {row.correct ? 'Trả lời đúng' : `Sai — đáp án đúng: ${row.correctMeaning}`}
+                      </p>
                     </li>
                   ))}
                 </ul>
-                <button type="button" onClick={startQuiz} style={styles.button}>
+                <button type="button" className="button" onClick={startQuiz}>
                   Làm lại
                 </button>
               </>
@@ -462,25 +486,36 @@ function App() {
 
             {!quizLoading && !quizResult && currentQuestion && (
               <>
-                <p>
-                  Câu {quizIndex + 1} / {quizQuestions.length}: Từ "<strong>{currentQuestion.word}</strong>" nghĩa
-                  là gì?
-                </p>
-                <div style={styles.options}>
-                  {currentQuestion.options.map((option) => (
-                    <button
-                      type="button"
-                      key={option}
-                      onClick={() => selectAnswer(currentQuestion, option)}
-                      disabled={quizSelected !== null}
-                      style={quizSelected === option ? styles.selectedOption : styles.option}
-                    >
-                      {option}
-                    </button>
-                  ))}
+                <div className="quiz-header">
+                  <p className="quiz-progress">
+                    Câu {quizIndex + 1} / {quizQuestions.length}
+                  </p>
+                  <p className="quiz-progress">Chọn nghĩa đúng</p>
+                </div>
+                <p className="quiz-word">{currentQuestion.word}</p>
+                <div className="options">
+                  {currentQuestion.options.map((option) => {
+                    const selected = quizSelected === option
+                    const status = selected
+                      ? option === currentQuestion.correctMeaning
+                        ? ' option--correct'
+                        : ' option--wrong'
+                      : ''
+                    return (
+                      <button
+                        type="button"
+                        key={option}
+                        className={`option${selected ? ' option--selected' : ''}${status}`}
+                        onClick={() => selectAnswer(currentQuestion, option)}
+                        disabled={quizSelected !== null}
+                      >
+                        {option}
+                      </button>
+                    )
+                  })}
                 </div>
                 {quizSelected !== null && quizSelected !== currentQuestion.correctMeaning && (
-                  <p style={styles.hint}>Đáp án đúng: {currentQuestion.correctMeaning}</p>
+                  <p className="correction">Đáp án đúng: {currentQuestion.correctMeaning}</p>
                 )}
               </>
             )}
@@ -489,72 +524,6 @@ function App() {
       </main>
     </div>
   )
-}
-
-const styles: Record<string, React.CSSProperties> = {
-  page: { fontFamily: 'system-ui, sans-serif', maxWidth: 700, margin: '0 auto', padding: 16 },
-  header: { display: 'flex', alignItems: 'center', gap: 16, paddingBottom: 16, borderBottom: '1px solid #ddd' },
-  title: { margin: 0, fontSize: 24 },
-  nav: { display: 'flex', gap: 8, marginLeft: 'auto' },
-  main: { display: 'flex', flexDirection: 'column', gap: 16 },
-  card: { padding: 16, border: '1px solid #ddd', borderRadius: 8 },
-  row: { display: 'flex', gap: 8, marginBottom: 12, alignItems: 'flex-end' },
-  form: { display: 'flex', gap: 8, flexWrap: 'wrap', marginBottom: 12, alignItems: 'flex-end' },
-  label: { display: 'flex', flexDirection: 'column', gap: 4, fontSize: 14, flex: 1 },
-  input: { padding: 8, fontSize: 14, border: '1px solid #ccc', borderRadius: 4 },
-  button: {
-    padding: '8px 14px',
-    fontSize: 14,
-    cursor: 'pointer',
-    border: '1px solid #1a73e8',
-    background: '#1a73e8',
-    color: '#fff',
-    borderRadius: 4,
-  },
-  ghost: {
-    padding: '8px 14px',
-    fontSize: 14,
-    cursor: 'pointer',
-    border: '1px solid #ccc',
-    background: '#fff',
-    borderRadius: 4,
-    marginLeft: 6,
-  },
-  danger: {
-    padding: '8px 14px',
-    fontSize: 14,
-    cursor: 'pointer',
-    border: '1px solid #d93025',
-    background: '#d93025',
-    color: '#fff',
-    borderRadius: 4,
-    marginLeft: 6,
-  },
-  list: { listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: 8 },
-  listItem: {
-    padding: 10,
-    border: '1px solid #eee',
-    borderRadius: 6,
-    display: 'flex',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-  },
-  word: { fontSize: 18 },
-  meaning: { margin: '4px 0 0', color: '#555', fontSize: 14 },
-  actions: { display: 'flex', gap: 6 },
-  empty: { color: '#888' },
-  options: { display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: 8 },
-  option: { padding: 12, fontSize: 15, cursor: 'pointer', border: '1px solid #ccc', borderRadius: 6, background: '#fff' },
-  selectedOption: {
-    padding: 12,
-    fontSize: 15,
-    cursor: 'pointer',
-    border: '1px solid #1a73e8',
-    borderRadius: 6,
-    background: '#e8f0fe',
-    color: '#1a73e8',
-  },
-  hint: { color: '#d93025', fontSize: 14, marginTop: 8 },
 }
 
 export default App

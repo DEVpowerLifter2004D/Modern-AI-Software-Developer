@@ -1,0 +1,46 @@
+:root {
+  /* Primary: calm indigo-teal, used for actions and active navigation. */
+  --color-primary: #2f5d50;
+  --color-primary-strong: #23463d;
+  --color-primary-soft: #e4efea;
+
+  /* Accent: warm persimmon, used sparingly for highlights and focus. */
+  --color-accent: #c2571f;
+  --color-accent-soft: #fbe9dd;
+
+  /* Neutral greys. */
+  --color-neutral-50: #faf9f6;
+  --color-neutral-100: #f2f0eb;
+  --color-neutral-200: #e3e0d8;
+  --color-neutral-300: #cbc7bc;
+  --color-neutral-500: #6f6b61;
+  --color-neutral-700: #423f38;
+  --color-neutral-900: #1e1c18;
+
+  --color-danger: #a3271d;
+  --color-danger-soft: #fbe8e6;
+  --color-success: #1f6b45;
+
+  /* Typography: two heading sizes plus body and small. */
+  --font-family-base: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --font-size-heading-lg: 2rem;
+  --font-size-heading-sm: 1.25rem;
+  --font-size-body: 1rem;
+  --font-size-small: 0.875rem;
+  --line-height-base: 1.55;
+
+  /* Spacing scale (4 px base). */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+
+  --shadow-card: 0 1px 2px rgba(30, 28, 24, 0.06), 0 8px 24px rgba(30, 28, 24, 0.06);
+}

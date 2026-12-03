@@ -48,3 +48,11 @@
 - **What I checked:** read both automation files for tool permissions (reviewer has no Write/Edit); ran `npm test`, builds and lint.
 - **What was wrong / what I changed:** the first quiz built on the client invented options like "Đáp án 3"; replaced with questions generated only from saved meanings on the server.
 - **What I learned:** An automation is only safe when its allowed tools are explicit.
+
+### 2026-12-03 – Lab06 UI integration (Tech Lead draft)
+- **Goal:** pick one of two UI directions and ship it without touching the backend.
+- **Key prompt(s):** "Build both a list and a card layout, choose by PRD user flow, then integrate with the real API."
+- **What the agent did:** added `ui/option-a-list.html`, `ui/option-b-cards.html`, `client/src/styles/tokens.css`, `app.css`, and rewrote the App markup with class names.
+- **What I checked:** viewed all screenshots, read the diff for server changes (none), ran tests and E2E.
+- **What was wrong / what I changed:** the active nav tab became invisible on hover; the agent found it in a screenshot and fixed the hover selector.
+- **What I learned:** A screenshot catches styling bugs that unit tests never will.

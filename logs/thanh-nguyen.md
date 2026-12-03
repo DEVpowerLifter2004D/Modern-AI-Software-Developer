@@ -40,3 +40,11 @@
 - **What I checked:** compared each test to US-05/US-06 in `docs/PRD.md`; confirmed the 409 message tells the user what to do.
 - **What was wrong / what I changed:** the PRD does not decide how many questions a quiz has; the implementation limits it to 5 and this is flagged for the Product owner to confirm.
 - **What I learned:** Business rules such as "never invent options" belong in the domain function, not the UI.
+
+### 2026-12-03 – Choosing the UI option (Product draft)
+- **Goal:** choose between list and cards using the learner's flow, not taste.
+- **Key prompt(s):** "Which layout keeps word, reading and meaning together on a 375 px phone?"
+- **What the agent did:** produced both prototypes and documented the trade-offs in `docs/lab06-ui.md`.
+- **What I checked:** compared both at 375 px; the list wraps the meaning away from its word, the card grid becomes one readable column.
+- **What was wrong / what I changed:** density was the only argument for the list; the PRD's small personal list makes density less important, so cards were chosen.
+- **What I learned:** A UI choice should cite a user flow, not a preference.
