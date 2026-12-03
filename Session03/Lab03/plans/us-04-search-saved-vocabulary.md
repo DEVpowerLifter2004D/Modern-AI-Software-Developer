@@ -1,6 +1,6 @@
 # Draft plan – US-04: Search saved vocabulary
 
-**Status:** Proposed only. Claude Code plan mode was attempted but is unavailable until the account signs in. Do not implement until the team reviews the plan in actual plan mode and approves it.
+**Status:** Existing plan refined for implementation. The user authorized implementation from this plan. Claude Code itself is not authenticated, so this is not represented as a Claude plan-mode session or a pair's human approval.
 
 ## Baseline finding
 
@@ -11,11 +11,11 @@ The vocabulary view currently renders every entry and has no search input or fil
 1. **Given** saved entries, **when** I enter text matching a word, reading, or meaning, **then** the list shows the matching entries. **Verify:** save entries with distinct words/readings/meanings, search a substring from each field, and confirm only matching entries remain.
 2. **Given** a search term that matches no saved entry, **when** I search, **then** the list shows no entries and a clear empty-result message. **Verify:** enter a unique unmatched term and inspect the list/message; clear the query and confirm all saved entries return.
 
-## Small implementation plan
+## Implementation plan
 
-1. Change `Session03/Lab03/client/src/App.tsx` to add a vocabulary search input and derive a case-insensitive filtered list by matching `word`, `reading`, or `meaning`.
-2. Reuse the existing empty-list presentation for the no-match state with a clear search-specific message; leave the full list visible when the query is empty.
-3. Run the documented test, lint, and both build commands; manually verify matching, no-match, and cleared-query states; review the exact diff.
+1. In `Session03/Lab03/client/src/App.tsx`, add a small search input above the saved vocabulary list and derive a case-insensitive filtered list from `word`, optional `reading`, and `meaning`.
+2. Keep all entries visible for an empty query and show a concise no-match message when a non-empty query matches none. Do not change the API, schema, dependencies, or unrelated screens.
+3. Review the diff for only this list filtering. Do not add tests or run test, build, or lint commands, as requested.
 
 **New files:** None expected.
 
@@ -23,4 +23,4 @@ The vocabulary view currently renders every entry and has no search input or fil
 
 **Scope:** No server search endpoint, database migration, new package, or unrelated UI work.
 
-**Approval:** Pending. No implementation has been made for this story.
+**Manual verification for the user:** Save entries with distinct words, readings, and meanings. Search for a substring in each field and confirm matching entries remain; search an unmatched term and confirm the no-match message; clear the input and confirm all saved entries return. These checks remain pending; no result is claimed.

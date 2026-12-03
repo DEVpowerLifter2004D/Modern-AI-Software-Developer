@@ -39,5 +39,6 @@ Database setup: copy `.env.example` to `server/.env`; from `server/`, create `pr
 - Never read, expose, or commit `.env` files, secrets, or local SQLite databases.
 - Use the Prisma client default export from `server/src/lib/prisma.ts`.
 - Route dictionary calls through the backend. Keep the frontend query parameter `q` aligned with the API; send Jisho `User-Agent` and `Accept` headers, check upstream status/content type, and do not parse HTML as JSON.
+- Before mapping a third-party API response, inspect a real JSON sample and model its nested fields; do not assume fields such as `word` and `reading` are top-level.
 - Use imports that match the project TypeScript/Vite module resolution; do not add `.tsx` to extensionless source imports.
 - Report only tests, reviews, and manual checks that actually occurred.

@@ -1,6 +1,6 @@
 # Draft plan – US-02: Search Japanese–English vocabulary
 
-**Status:** Proposed only. Claude Code plan mode was attempted but is unavailable until the account signs in. Do not implement until the team reviews the plan in actual plan mode and approves it.
+**Status:** Existing plan refined for implementation. The user authorized implementation from this plan. Claude Code itself is not authenticated, so this is not represented as a Claude plan-mode session or a pair's human approval.
 
 ## Baseline finding
 
@@ -11,14 +11,14 @@ The backend proxy works and returns live Jisho JSON. A live `q=student` response
 1. **Given** a non-empty keyword, **when** I submit a dictionary search, **then** the app shows matching Japanese forms, readings when provided, and English definitions returned by Jisho. **Verify:** run the app, search `student`, and confirm `学生`, `がくせい`, and `student` are rendered from the live response.
 2. **Given** an empty or non-string `q`, **when** the backend receives the search request, **then** it returns HTTP 400 with a JSON `{ "error": "..." }` response. **Verify:** call the backend with no `q`, blank `q`, and repeated/non-string `q`, then inspect status and JSON body.
 
-## Small implementation plan
+## Implementation plan
 
-1. Change `Session03/Lab03/client/src/App.tsx` to model Jisho's `japanese` array and render the first Japanese entry's word/reading while retaining the existing slug and definitions. No new files are expected.
-2. Change `Session03/Lab03/server/src/index.ts` type declarations to reflect Jisho's actual response structure; continue returning upstream data without reshaping or mocking it.
-3. Run the documented test, lint, and both build commands; manually verify both criteria against the live API and empty/invalid query responses; review the exact diff.
+1. In `Session03/Lab03/client/src/App.tsx`, define the small Jisho result types and read `word`/`reading` from `japanese[0]`; keep showing the returned English definition and prefill the existing save form.
+2. In `Session03/Lab03/server/src/index.ts`, correct the response types to match the real nested Jisho JSON. Keep the existing `q` proxy and upstream status/content-type checks unchanged.
+3. Review the diff for only these response-shape changes. Do not add tests or run test, build, or lint commands, as requested.
 
 **Data model:** No Prisma/schema changes.
 
 **Scope:** No dictionary provider changes, UI redesign, mock data, or unrelated refactoring.
 
-**Approval:** Pending. No implementation has been made for this story.
+**Manual verification for the user:** Start the app; search `student`; confirm a Jisho result displays its Japanese form, reading when present, and English definition, and that “Lưu vào từ vựng” pre-fills the existing form. Call the API with missing `q`, blank `q`, and repeated `q` parameters; confirm each invalid request returns HTTP 400 JSON. These checks remain pending; no result is claimed.
