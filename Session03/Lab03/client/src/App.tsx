@@ -22,6 +22,7 @@ function App() {
 
   // Vocab CRUD
   const [vocabs, setVocabs] = useState<Vocab[]>([])
+  const [vocabSearch, setVocabSearch] = useState('')
   const [vocabWord, setVocabWord] = useState('')
   const [vocabReading, setVocabReading] = useState('')
   const [vocabMeaning, setVocabMeaning] = useState('')
@@ -105,6 +106,11 @@ function App() {
   }
 
   // Quiz
+  const normalizedVocabSearch = vocabSearch.trim().toLowerCase()
+  const filteredVocabs = vocabs.filter((vocab) =>
+    [vocab.word, vocab.reading || '', vocab.meaning]
+      .some((value) => value.toLowerCase().includes(normalizedVocabSearch)),
+  )
   const quizWords = vocabs.filter((v) => v.meaning)
   useEffect(() => {
     if (view === 'quiz' && quizWords.length > 0) startQuiz()
@@ -253,8 +259,15 @@ function App() {
                 </button>
               )}
             </form>
+            <input
+              style={styles.input}
+              value={vocabSearch}
+              onChange={(e) => setVocabSearch(e.target.value)}
+              placeholder="Tìm theo từ, cách đọc hoặc nghĩa"
+              aria-label="Tìm từ vựng đã lưu"
+            />
             <ul style={styles.list}>
-              {vocabs.map((v) => (
+              {filteredVocabs.map((v) => (
                 <li key={v.id} style={styles.listItem}>
                   <div>
                     <strong>{v.word}</strong>{' '}
@@ -268,6 +281,9 @@ function App() {
                 </li>
               ))}
               {vocabs.length === 0 && <p style={styles.empty}>Chưa có từ vựng nào.</p>}
+              {vocabs.length > 0 && filteredVocabs.length === 0 && (
+                <p style={styles.empty}>Không tìm thấy từ vựng phù hợp.</p>
+              )}
             </ul>
           </section>
         )}
