@@ -11,6 +11,26 @@ type Vocab = {
 
 type View = 'dict' | 'vocab' | 'quiz'
 
+type QuizQuestion = {
+  id: string
+  word: string
+  reading: string | null
+  options: string[]
+  correctMeaning: string
+}
+
+type QuizAnswer = { id: string; answer: string }
+
+type QuizResultRow = {
+  id: string
+  word: string
+  correctMeaning: string
+  selected: string
+  correct: boolean
+}
+
+type QuizScore = { score: number; total: number; results: QuizResultRow[] }
+
 const API_BASE = '/api/vocab'
 
 function App() {
@@ -32,12 +52,14 @@ function App() {
   const [editingId, setEditingId] = useState<string | null>(null)
   const [saveError, setSaveError] = useState('')
 
-  // Quiz
+  // Quiz (questions come from saved vocabulary through the API)
+  const [quizQuestions, setQuizQuestions] = useState<QuizQuestion[]>([])
   const [quizIndex, setQuizIndex] = useState(0)
   const [quizSelected, setQuizSelected] = useState<string | null>(null)
-  const [quizScore, setQuizScore] = useState(0)
-  const [quizDone, setQuizDone] = useState(false)
-  const [quizOptions, setQuizOptions] = useState<string[]>([])
+  const [quizAnswers, setQuizAnswers] = useState<QuizAnswer[]>([])
+  const [quizResult, setQuizResult] = useState<QuizScore | null>(null)
+  const [quizError, setQuizError] = useState('')
+  const [quizLoading, setQuizLoading] = useState(false)
 
   useEffect(() => {
     fetchVocabs()
@@ -151,47 +173,73 @@ function App() {
     : vocabs
 
   // Quiz
-  const quizWords = vocabs.filter((v) => v.meaning)
   useEffect(() => {
-    if (view === 'quiz' && quizWords.length > 0) startQuiz()
-  }, [view, quizWords.length])
+    if (view === 'quiz') {
+      void startQuiz()
+    }
+  }, [view])
 
-  function startQuiz() {
+  async function startQuiz() {
+    setQuizLoading(true)
+    setQuizError('')
+    setQuizResult(null)
+    setQuizAnswers([])
     setQuizIndex(0)
-    setQuizScore(0)
-    setQuizDone(false)
     setQuizSelected(null)
-    setQuizOptions([])
-    nextQuestion()
+    setQuizQuestions([])
+
+    try {
+      const res = await fetch('/api/quiz')
+      if (!res.ok) {
+        const data = (await res.json().catch(() => ({}))) as { error?: string }
+        setQuizError(data.error ?? 'Không thể tải quiz.')
+        return
+      }
+      const data = (await res.json()) as { questions: QuizQuestion[] }
+      setQuizQuestions(data.questions)
+    } catch {
+      setQuizError('Không thể tải quiz.')
+    } finally {
+      setQuizLoading(false)
+    }
   }
 
-  function nextQuestion() {
-    if (quizIndex >= quizWords.length) {
-      setQuizDone(true)
-      setQuizSelected(null)
-      setQuizOptions([])
-      return
+  async function finishQuiz(answers: QuizAnswer[]) {
+    try {
+      const res = await fetch('/api/quiz/score', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ answers }),
+      })
+      if (!res.ok) {
+        setQuizError('Không thể chấm điểm quiz.')
+        return
+      }
+      setQuizResult((await res.json()) as QuizScore)
+    } catch {
+      setQuizError('Không thể chấm điểm quiz.')
     }
-    const current = quizWords[quizIndex]
-    const others = vocabs.filter((v) => v.id !== current.id).map((v) => v.meaning)
-    const options = new Set([current.meaning, ...others])
-    while (options.size < 4 && options.size < vocabs.length) {
-      options.add('Đáp án ' + options.size)
-    }
-    setQuizOptions(Array.from(options).sort(() => Math.random() - 0.5))
-    setQuizSelected(null)
   }
 
-  function selectAnswer(answer: string) {
+  function selectAnswer(question: QuizQuestion, answer: string) {
+    if (quizSelected !== null) return
+
     setQuizSelected(answer)
-    const current = quizWords[quizIndex]
-    if (answer === current.meaning) setQuizScore((s) => s + 1)
-    setTimeout(() => {
-      setQuizIndex((i) => i + 1)
-      setQuizSelected(null)
-      nextQuestion()
+    const answers = [...quizAnswers, { id: question.id, answer }]
+    setQuizAnswers(answers)
+
+    window.setTimeout(() => {
+      const nextIndex = quizIndex + 1
+      if (nextIndex >= quizQuestions.length) {
+        void finishQuiz(answers)
+      } else {
+        setQuizIndex(nextIndex)
+        setQuizSelected(null)
+      }
     }, 900)
   }
+
+  const currentQuestion = quizQuestions[quizIndex]
 
   return (
     <div style={styles.page}>
@@ -378,38 +426,61 @@ function App() {
         {view === 'quiz' && (
           <section style={styles.card}>
             <h2>Quick Quiz</h2>
-            {quizDone ? (
+
+            {quizError && (
+              <p role="alert" style={styles.hint}>
+                {quizError}
+              </p>
+            )}
+
+            {quizLoading && <p>Đang tải câu hỏi...</p>}
+
+            {!quizLoading && quizResult && (
               <>
                 <p>
-                  Bạn đạt {quizScore} / {quizWords.length} điểm.
+                  Bạn đạt {quizResult.score} / {quizResult.total} điểm.
                 </p>
+                <ul style={styles.list}>
+                  {quizResult.results.map((row) => (
+                    <li key={row.id} style={styles.listItem}>
+                      <div>
+                        <strong>{row.word}</strong>
+                        <p style={styles.meaning}>
+                          {row.correct
+                            ? 'Trả lời đúng'
+                            : `Sai — đáp án đúng: ${row.correctMeaning}`}
+                        </p>
+                      </div>
+                    </li>
+                  ))}
+                </ul>
                 <button type="button" onClick={startQuiz} style={styles.button}>
                   Làm lại
                 </button>
               </>
-            ) : quizWords.length === 0 ? (
-              <p>Thêm ít nhất 1 từ vựng để làm quiz.</p>
-            ) : (
+            )}
+
+            {!quizLoading && !quizResult && currentQuestion && (
               <>
                 <p>
-                  Câu {quizIndex + 1} / {quizWords.length}: Từ "<strong>{quizWords[quizIndex].word}</strong>" nghĩa
+                  Câu {quizIndex + 1} / {quizQuestions.length}: Từ "<strong>{currentQuestion.word}</strong>" nghĩa
                   là gì?
                 </p>
                 <div style={styles.options}>
-                  {quizOptions.map((opt) => (
+                  {currentQuestion.options.map((option) => (
                     <button
                       type="button"
-                      key={opt}
-                      onClick={() => selectAnswer(opt)}
+                      key={option}
+                      onClick={() => selectAnswer(currentQuestion, option)}
                       disabled={quizSelected !== null}
-                      style={quizSelected === opt ? styles.selectedOption : styles.option}
+                      style={quizSelected === option ? styles.selectedOption : styles.option}
                     >
-                      {opt}
+                      {option}
                     </button>
                   ))}
                 </div>
-                {quizSelected !== null && quizSelected !== quizWords[quizIndex].meaning && (
-                  <p style={styles.hint}>Đáp án đúng: {quizWords[quizIndex].meaning}</p>
+                {quizSelected !== null && quizSelected !== currentQuestion.correctMeaning && (
+                  <p style={styles.hint}>Đáp án đúng: {currentQuestion.correctMeaning}</p>
                 )}
               </>
             )}

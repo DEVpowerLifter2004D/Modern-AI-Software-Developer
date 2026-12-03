@@ -40,3 +40,11 @@
 - **What I checked:** red run output (module `../src/app.js` missing), then green run; read the implementation diff for special-cased test data.
 - **What was wrong / what I changed:** the save error was not rendered on the dictionary screen; the agent fixed it after the failing client test showed it.
 - **What I learned:** Red output must be captured before implementation or the TDD claim is not evidence.
+
+### 2026-12-03 – Lab05 automations and Feature 4 (Tech Lead draft)
+- **Goal:** automate the PR write-up and pre-PR review, then build Quick Quiz with them.
+- **Key prompt(s):** "Create a project slash command that writes a PR description from the real diff and PRD story; create a read-only code-reviewer subagent."
+- **What the agent did:** added `.claude/commands/pr-description.md`, `.claude/agents/code-reviewer.md`, `.mcp.json` and `docs/automations.md`; implemented the quiz API and client.
+- **What I checked:** read both automation files for tool permissions (reviewer has no Write/Edit); ran `npm test`, builds and lint.
+- **What was wrong / what I changed:** the first quiz built on the client invented options like "Đáp án 3"; replaced with questions generated only from saved meanings on the server.
+- **What I learned:** An automation is only safe when its allowed tools are explicit.

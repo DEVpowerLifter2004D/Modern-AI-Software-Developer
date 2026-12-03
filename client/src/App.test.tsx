@@ -89,6 +89,22 @@ describe('App', () => {
     })
   })
 
+  it('explains that a quiz needs at least two saved words', async () => {
+    fetchMock.mockImplementation(async (input: RequestInfo | URL) => {
+      const url = String(input)
+      if (url === '/api/vocab') return response([savedEntry])
+      if (url === '/api/quiz') {
+        return response({ error: 'Cần ít nhất 2 từ vựng có nghĩa khác nhau để làm quiz.' }, 409)
+      }
+      return response({ data: [] })
+    })
+    render(<App />)
+
+    await userEvent.click(screen.getByRole('button', { name: 'Quick Quiz' }))
+
+    expect(await screen.findByRole('alert')).toHaveTextContent(/ít nhất 2 từ vựng/i)
+  })
+
   it('filters saved vocabulary by meaning', async () => {
     render(<App />)
     await userEvent.click(screen.getByRole('button', { name: 'Từ vựng' }))

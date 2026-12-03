@@ -32,3 +32,11 @@
 - **What I checked:** read the JSX diff; ran the Playwright flow with `getByLabel`/`getByRole` locators (passes).
 - **What was wrong / what I changed:** the save error was initially rendered only in the vocabulary view; moved it into the dictionary view as well.
 - **What I learned:** Accessible labels double as stable E2E locators.
+
+### 2026-12-03 – Quiz UI flow (Reviewer draft)
+- **Goal:** one question at a time, immediate correction, clear final score.
+- **Key prompt(s):** "Rework the quiz view to use the API, disable options after a choice, and list wrong answers at the end."
+- **What the agent did:** replaced the local quiz state in `client/src/App.tsx` with API-loaded questions and a server-scored result view.
+- **What I checked:** read the JSX; ran the client tests (11 pass) and the build.
+- **What was wrong / what I changed:** the old version advanced to the next question before the user could read the correction; the new flow keeps the correct answer visible for 900 ms.
+- **What I learned:** Feedback timing is part of the UX requirement, not a detail.

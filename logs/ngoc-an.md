@@ -32,3 +32,11 @@
 - **What I checked:** ran `npm test` (33 pass) and `npm run test:e2e` (1 pass); inspected the failing red run before implementation.
 - **What was wrong / what I changed:** `PUT /api/vocab/:id` invalid-body test only checked the status code; replaced it with a JSON error assertion plus a read-back that the row is unchanged.
 - **What I learned:** A status-only assertion can pass on a broken endpoint; assert the body and the stored state.
+
+### 2026-12-03 – Quiz tests (QA draft)
+- **Goal:** cover the quiz rules with unit and API tests.
+- **Key prompt(s):** "Add tests for too few words, duplicate meanings, options, scoring and invalid payloads."
+- **What the agent did:** `server/tests/quiz.test.ts` (8 tests) plus a client test for the 409 message.
+- **What I checked:** ran `npm test` (server all pass, client 11) and confirmed the tests fail when the rule is removed by reading the assertions.
+- **What was wrong / what I changed:** the option test initially asserted exact order, which would be flaky because options are shuffled; changed to set-based assertions.
+- **What I learned:** Shuffled output needs membership assertions, not order assertions.

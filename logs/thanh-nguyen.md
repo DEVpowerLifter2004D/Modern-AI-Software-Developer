@@ -32,3 +32,11 @@
 - **What I checked:** mapped each test name back to `docs/PRD.md`; confirmed no test asserts behaviour the PRD does not require.
 - **What was wrong / what I changed:** the draft still needs the Product owner to confirm the "first meaning only" rule for saved dictionary results.
 - **What I learned:** A test name is a specification; vague names hide missing requirements.
+
+### 2026-12-03 – Quiz acceptance criteria (Product draft)
+- **Goal:** make US-05/US-06 testable and prevent unanswerable questions.
+- **Key prompt(s):** "Write acceptance tests for a quiz that uses only saved words and always has a correct option."
+- **What the agent did:** encoded the "at least two words" and "only saved meanings" rules in `server/src/lib/quiz.ts` and its tests.
+- **What I checked:** compared each test to US-05/US-06 in `docs/PRD.md`; confirmed the 409 message tells the user what to do.
+- **What was wrong / what I changed:** the PRD does not decide how many questions a quiz has; the implementation limits it to 5 and this is flagged for the Product owner to confirm.
+- **What I learned:** Business rules such as "never invent options" belong in the domain function, not the UI.

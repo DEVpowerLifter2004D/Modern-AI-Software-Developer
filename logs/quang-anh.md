@@ -32,3 +32,11 @@
 - **What I checked:** confirmed `server/prisma/dev.db` is not referenced by tests; checked the two setup files; ran both suites.
 - **What was wrong / what I changed:** the first draft set `DATABASE_URL` inside the test file, after Prisma had been imported — moved to `setupFiles`.
 - **What I learned:** Environment variables for a database must be set before the client module loads.
+
+### 2026-12-03 – Quiz API review (Security & DevOps draft)
+- **Goal:** keep quiz endpoints validated and free of fabricated data.
+- **Key prompt(s):** "Validate the quiz score payload with zod and return JSON errors."
+- **What the agent did:** `quizAnswersSchema`, `GET /api/quiz`, `POST /api/quiz/score`.
+- **What I checked:** read the route; confirmed score ids are looked up in the database and unknown ids are ignored rather than trusted.
+- **What was wrong / what I changed:** `GET /api/quiz` returns `correctMeaning` to the browser. Accepted for a single-user app but recorded as a trade-off in the PR.
+- **What I learned:** Returning an answer key is a product decision, not automatically a bug.
