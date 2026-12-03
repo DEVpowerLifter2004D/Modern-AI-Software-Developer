@@ -56,3 +56,11 @@
 - **What I checked:** matched the statement against `docs/PRD.md` section 7 (Out of scope).
 - **What was wrong / what I changed:** the first draft implied the app was "secure"; softened to "no auth by design, do not expose publicly".
 - **What I learned:** An out-of-scope security control still needs its risk written down.
+
+### 2026-12-03 – Judging review findings (Product draft)
+- **Goal:** decide which review comments are real defects versus design choices.
+- **Key prompt(s):** "For each AI comment, is it a defect or intended behaviour?"
+- **What the agent did:** marked the CORS no-Origin comment as not a defect because local CLI use needs it, and marked the quiz duplicate-id finding as a real defect.
+- **What I checked:** read `app.ts` CORS comment and `scoreQuiz`; asked whether the UI could ever produce the duplicate case (it cannot).
+- **What was wrong / what I changed:** the PRD does not state a maximum number of quiz questions; the 5-question limit remains an assumption for the Product owner to confirm.
+- **What I learned:** Review findings need a product rule to be judged, not just code reading.

@@ -64,3 +64,11 @@
 - **What I checked:** read every diff, confirmed the CORS callback form, ran 37 server tests including 6 new security tests.
 - **What was wrong / what I changed:** `cors({ origin: allowedOrigins })` still allowed origin-less requests, so the callback form was required.
 - **What I learned:** An AI security review produces candidates; only a reproduced behaviour is a finding.
+
+### 2026-12-03 – Lab08 review and debugging (Tech Lead draft)
+- **Goal:** run a real review comparison and fix the seeded bug-hunt app.
+- **Key prompt(s):** "Review the Lab07 diff the way the lab prompt says; then use reproduce → isolate → hypothesise → fix → regression test on the bug-hunt demo."
+- **What the agent did:** wrote `docs/review-comparison.md`, `docs/bug-hunt.md`, fixed all five bugs in `bug-hunt-solved/`, and fixed the duplicate-answer scoring bug it found in review.
+- **What I checked:** red run against the original source (8/9 failed), green run (12/12), full suite (38 server + 11 client).
+- **What was wrong / what I changed:** the agent's first hypothesis for bug 3 blamed the loose `==`; the real cause was `Boolean("false") === true`.
+- **What I learned:** Fixing a symptom before proving the cause wastes a pass.

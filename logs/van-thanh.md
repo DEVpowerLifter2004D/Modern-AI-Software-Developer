@@ -56,3 +56,11 @@
 - **What I checked:** the three limit tests (101 chars, 501 chars, 200 kB) and the malformed-JSON test asserting no `SyntaxError` in the body.
 - **What was wrong / what I changed:** the first limit values (100 / 100) were too tight for a definition; meaning was raised to 500 with the Product owner's rule.
 - **What I learned:** Error handling is part of the API contract; HTML errors break JSON clients.
+
+### 2026-12-03 – Wrong hypothesis case (Reviewer draft)
+- **Goal:** record an honest case where the agent guessed wrong.
+- **Key prompt(s):** "Here is my hypothesis: the loose == causes ?done=false to fail. Check it."
+- **What the agent did:** found that `Boolean("false")` is `true`, so changing `==` to `===` alone would not fix anything; the flag now parses explicitly.
+- **What I checked:** the failing assertion `expected +0 to be 7` before the fix and the passing filter after it.
+- **What was wrong / what I changed:** the first hypothesis was rejected after reading the runtime value, and the note went into `docs/bug-hunt.md`.
+- **What I learned:** A hypothesis is only useful if you can state what evidence would disprove it.

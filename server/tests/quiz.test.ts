@@ -53,6 +53,16 @@ describe('scoreQuiz', () => {
     { id: '2', word: '先生', reading: 'せんせい', meaning: 'teacher' },
   ]
 
+  it('counts a duplicated answer id only once', () => {
+    const result = scoreQuiz(sources, [
+      { id: '1', answer: 'student' },
+      { id: '1', answer: 'student' },
+    ])
+
+    expect(result.score).toBe(1)
+    expect(result.total).toBe(1)
+  })
+
   it('counts only correct answers', () => {
     const result = scoreQuiz(sources, [
       { id: '1', answer: 'student' },

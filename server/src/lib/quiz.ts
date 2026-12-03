@@ -64,7 +64,16 @@ export function buildQuiz(sources: QuizSource[], limit = 5): QuizQuestion[] {
 export function scoreQuiz(sources: QuizSource[], answers: QuizAnswer[]): QuizScore {
   const byId = new Map(sources.map((source) => [source.id, source]))
 
-  const results = answers.flatMap((answer) => {
+  // A duplicated id must not earn points twice or push the total above the
+  // number of questions that were asked. Keep the first answer per question.
+  const seen = new Set<string>()
+  const uniqueAnswers = answers.filter((answer) => {
+    if (seen.has(answer.id)) return false
+    seen.add(answer.id)
+    return true
+  })
+
+  const results = uniqueAnswers.flatMap((answer) => {
     const source = byId.get(answer.id)
     if (!source) return []
     return [

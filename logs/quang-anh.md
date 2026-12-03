@@ -56,3 +56,11 @@
 - **What I checked:** `npm audit --workspaces` before/after (6 → 5 dev-only), `npm audit --omit=dev` (0), CORS tests for allowed and unknown origins.
 - **What was wrong / what I changed:** the vitest/tinypool critical advisories cannot be fixed without Vite 6+, so they are recorded as accepted with a planned upgrade rather than silently ignored.
 - **What I learned:** `npm audit` counts dev tooling too; production audit is the number that matters for exposure.
+
+### 2026-12-03 – Ownership bug in the demo (Security & DevOps draft)
+- **Goal:** prove and fix the delete-authorization bug.
+- **Key prompt(s):** "Write a failing test where user 2 deletes user 1's task."
+- **What the agent did:** regression test expecting 403, then added the owner check to the DELETE handler.
+- **What I checked:** red output was `expected 204 to be 403`; after the fix the task still exists for the wrong user and is deleted by the owner.
+- **What was wrong / what I changed:** the original PATCH already had the check, which showed the intended pattern; the DELETE handler simply omitted it.
+- **What I learned:** Authorization must be checked per route, not assumed from a neighbouring handler.

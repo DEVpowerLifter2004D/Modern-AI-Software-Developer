@@ -56,3 +56,11 @@
 - **What I checked:** ran the suite (37 pass), and reasoned that removing the CORS callback or the limits would fail the matching test.
 - **What was wrong / what I changed:** the oversized-body test initially asserted 400; the body parser returns 413, so the expectation was corrected to the real status.
 - **What I learned:** A regression test must assert the behaviour of the fix, including the exact status the framework produces.
+
+### 2026-12-03 – Regression suite for the bug hunt (QA draft)
+- **Goal:** one failing test per symptom, all green after the fix.
+- **Key prompt(s):** "Write a failing test first for each of the five user reports."
+- **What the agent did:** 9 regression tests in `bug-hunt-solved/tests/regression.test.js`.
+- **What I checked:** ran them against the original source (8 failed, 1 passed) and against the fixed source (9 passed); the instructor's 3 basic tests still pass.
+- **What was wrong / what I changed:** the "pages do not overlap" test passed even on the buggy code, so it was kept only as a companion to the page-1 test and noted as not sufficient alone.
+- **What I learned:** A test that passes on the buggy code proves nothing about that bug.

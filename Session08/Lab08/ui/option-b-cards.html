@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Option B – Thẻ</title>
+    <style>
+      :root {
+        --primary: #2f5d50;
+        --primary-soft: #e4efea;
+        --accent: #c2571f;
+        --n50: #faf9f6;
+        --n100: #f2f0eb;
+        --n200: #e3e0d8;
+        --n500: #6f6b61;
+        --n900: #1e1c18;
+      }
+      * { box-sizing: border-box; }
+      body { margin: 0; background: var(--n50); color: var(--n900); font-family: 'Segoe UI', system-ui, sans-serif; }
+      .wrap { max-width: 960px; margin: 0 auto; padding: 24px 16px; }
+      header { display: flex; align-items: center; gap: 16px; border-bottom: 1px solid var(--n200); padding-bottom: 16px; }
+      h1 { font-size: 28px; margin: 0; }
+      h1 span { color: var(--primary); }
+      nav { margin-left: auto; display: flex; gap: 8px; }
+      nav button { border: 1px solid var(--n200); background: #fff; padding: 8px 14px; border-radius: 999px; font: inherit; }
+      nav .on { background: var(--primary); border-color: var(--primary); color: #fff; font-weight: 600; }
+      main { margin-top: 24px; }
+      .toolbar { display: flex; gap: 8px; margin-bottom: 16px; }
+      .toolbar input { flex: 1; padding: 10px 12px; border: 1px solid var(--n200); border-radius: 6px; font: inherit; background: #fff; }
+      .toolbar button { background: var(--primary); color: #fff; border: 0; border-radius: 6px; padding: 10px 16px; font: inherit; }
+      .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 12px; }
+      .card { background: #fff; border: 1px solid var(--n200); border-radius: 14px; padding: 18px; display: flex; flex-direction: column; gap: 10px; box-shadow: 0 1px 2px rgba(0,0,0,.04); }
+      .card .jp { font-size: 24px; font-weight: 700; }
+      .card .reading { color: var(--n500); font-size: 13px; }
+      .card .meaning { flex: 1; color: #423f38; }
+      .card .actions { display: flex; gap: 6px; }
+      .card .actions button { border: 1px solid var(--n200); background: #fff; border-radius: 6px; padding: 6px 10px; font: inherit; font-size: 14px; }
+      .card .actions .danger { color: var(--accent); border-color: var(--accent); }
+      .card:hover { border-color: var(--primary); }
+      @media (max-width: 600px) { .grid { grid-template-columns: 1fr; } }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header>
+        <h1>Nihongo <span>Quick</span></h1>
+        <nav>
+          <button>Tra từ</button>
+          <button class="on">Từ vựng</button>
+          <button>Quick Quiz</button>
+        </nav>
+      </header>
+      <main>
+        <div class="toolbar">
+          <input placeholder="Tìm trong từ vựng đã lưu" />
+          <button>Thêm từ</button>
+        </div>
+        <div class="grid">
+          <div class="card">
+            <div><div class="jp">学生</div><div class="reading">がくせい</div></div>
+            <div class="meaning">sinh viên, học sinh</div>
+            <div class="actions"><button>Sửa</button><button class="danger">Xóa</button></div>
+          </div>
+          <div class="card">
+            <div><div class="jp">先生</div><div class="reading">せんせい</div></div>
+            <div class="meaning">giáo viên</div>
+            <div class="actions"><button>Sửa</button><button class="danger">Xóa</button></div>
+          </div>
+          <div class="card">
+            <div><div class="jp">水</div><div class="reading">みず</div></div>
+            <div class="meaning">nước</div>
+            <div class="actions"><button>Sửa</button><button class="danger">Xóa</button></div>
+          </div>
+          <div class="card">
+            <div><div class="jp">食べる</div><div class="reading">たべる</div></div>
+            <div class="meaning">ăn</div>
+            <div class="actions"><button>Sửa</button><button class="danger">Xóa</button></div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </body>
+</html>
