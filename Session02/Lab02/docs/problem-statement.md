@@ -1,27 +1,40 @@
 # Problem Statement – Nihongo Quick
 
+> Draft for team confirmation. Student IDs and starting roles are intentionally left for each member to confirm.
+
 ## Team
-| Name | Student ID | Starting role |
-|------|-----------|---------------|
-| Huynh Tien Duy | DE180426 | Product/Spec owner |
-| (member 2) | | Tech lead |
-| (member 3) | | QA/Test lead |
+
+| Name | Student ID | Proposed starting role (confirm) |
+|---|---|---|
+| Tiến Duy | [Member to provide] | Tech Lead |
+| Thanh Nguyên | [Member to provide] | Product/Spec Owner |
+| Quang Anh | [Member to provide] | Security & DevOps Lead |
+| Văn Thành | [Member to provide] | Reviewer |
+| Ngọc An | [Member to provide] | QA/Test Lead |
 
 ## 1. Who is the user?
-Một người học tiếng Nhật đơn lẻ (single-user), muốn tra từ vựng và ôn tập nhanh trong 3 ngày làm bài tập học phần.
+
+A single learner of Japanese who wants a small tool for looking up vocabulary and reviewing a personal word list.
 
 ## 2. What is their pain?
-Các ứng dụng học tiếng Nhật hiện nay phì phàm, yêu cầu đăng ký và khóa từ vựng sau tường trả phí. Người học chỉ cần một công cụ đơn giản tra từ và ôn tập.
+
+The team’s initial hypothesis is that a learner may want dictionary lookup and review in one simple place without account setup. The team has not recorded user interviews or other validation evidence yet; members should confirm or revise this problem statement.
 
 ## 3. Proposed solution
-Nihongo Quick là ứng dụng web đơn giản, không yêu cầu đăng nhập, bao gồm: tra từ điển qua Jisho, quản lý từ vựng (CRUD), và kiểm tra nhanh (Quick Quiz).
 
-## 4. Why now / why us?
-Đơn giản đủ để làm trong 3 ngày, dùng stack miễn phí, không cần API trả phí.
+Nihongo Quick is a single-user web app for Japanese–English dictionary search through Jisho, vocabulary CRUD, and a short multiple-choice quiz using saved words.
+
+## 4. Why this project?
+
+The team selected a small, demonstrable project for the three-day course assignment, using the course’s React, TypeScript, Express, Prisma, and SQLite stack. Team members must confirm this rationale.
 
 ## 5. First guess at the main user flow
-tra từ → lưu từ vào danh sách vocab → làm quiz nhanh
+
+Search a word → review its Japanese form, reading, and English definition → save it to the vocabulary list → find or edit saved words → take a quiz and review the score.
 
 ## 6. Risks and open questions
-- Giao diện đơn giản, không cần đẹp.
-- Không cần backend auth.
+
+- Jisho availability or access rules may affect dictionary search.
+- The team must validate the user problem and confirm scope, roles, and student IDs.
+- Confirm whether selecting “Lưu vào từ vựng” should save immediately or open a prefilled form for confirmation.
+- No authentication, registration, user roles, lessons, or payments are planned for this single-user assignment.
