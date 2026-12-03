@@ -62,7 +62,7 @@ describe('error responses', () => {
       .send('{"word":')
 
     expect(res.status).toBe(400)
-    expect(res.body).toEqual({ error: expect.any(String) })
+    expect(res.body).toMatchObject({ error: expect.any(String) })
     expect(JSON.stringify(res.body)).not.toMatch(/SyntaxError|at .*\.ts/)
   })
 })

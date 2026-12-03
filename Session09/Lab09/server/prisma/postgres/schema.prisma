@@ -1,0 +1,19 @@
+// Production schema (PostgreSQL). Local development and tests keep using
+// server/prisma/schema.prisma with SQLite.
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+  output   = "../../../node_modules/.prisma/client"
+}
+
+model Vocabulary {
+  id        String   @id @default(uuid())
+  word      String
+  reading   String?
+  meaning   String
+  createdAt DateTime @default(now())
+}

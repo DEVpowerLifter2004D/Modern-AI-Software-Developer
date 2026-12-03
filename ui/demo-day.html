@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <title>Nihongo Quick – Demo Day</title>
+    <style>
+      @page { size: 1280px 720px; margin: 0; }
+      * { box-sizing: border-box; }
+      body { margin: 0; font-family: 'Segoe UI', system-ui, sans-serif; color: #1e1c18; background: #faf9f6; }
+      .slide { width: 1280px; height: 720px; padding: 64px 80px; page-break-after: always; background: #faf9f6; position: relative; overflow: hidden; }
+      .slide:last-child { page-break-after: auto; }
+      .kicker { color: #2f5d50; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; font-size: 15px; margin: 0 0 12px; }
+      h1 { font-size: 56px; line-height: 1.1; margin: 0 0 24px; }
+      h2 { font-size: 40px; margin: 0 0 24px; }
+      p, li { font-size: 21px; line-height: 1.5; color: #423f38; }
+      ul { margin: 0; padding-left: 28px; }
+      li { margin-bottom: 12px; }
+      .accent { color: #2f5d50; }
+      .muted { color: #6f6b61; }
+      .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
+      .card { background: #fff; border: 1px solid #e3e0d8; border-radius: 14px; padding: 24px; }
+      .card h3 { margin: 0 0 8px; font-size: 24px; color: #2f5d50; }
+      .stats { display: flex; gap: 20px; margin-top: 28px; }
+      .stat { background: #fff; border: 1px solid #e3e0d8; border-radius: 12px; padding: 20px 24px; flex: 1; }
+      .stat b { display: block; font-size: 40px; color: #2f5d50; }
+      .stat span { font-size: 15px; color: #6f6b61; }
+      .footer { position: absolute; bottom: 32px; left: 80px; right: 80px; display: flex; justify-content: space-between; font-size: 14px; color: #6f6b61; }
+      code { background: #f2f0eb; padding: 2px 6px; border-radius: 4px; font-size: 19px; }
+      .big { font-size: 26px; }
+      .center { display: flex; flex-direction: column; justify-content: center; height: 100%; }
+    </style>
+  </head>
+  <body>
+    <section class="slide">
+      <div class="center">
+        <p class="kicker">Modern AI Software Developer · Demo Day</p>
+        <h1>Nihongo <span class="accent">Quick</span></h1>
+        <p class="big">Tra từ, lưu từ và ôn tập tiếng Nhật trong một ứng dụng nhỏ, không cần tài khoản.</p>
+        <p class="muted">Tiến Duy · Thanh Nguyên · Quang Anh · Văn Thành · Ngọc An</p>
+      </div>
+    </section>
+
+    <section class="slide">
+      <p class="kicker">1 · Problem &amp; user</p>
+      <h2>Người mới học tiếng Nhật phải mở nhiều nơi để tra và ôn từ</h2>
+      <ul>
+        <li>Tra nghĩa trên một trang, ghi từ mới vào sổ hoặc ghi chú khác.</li>
+        <li>Ôn lại thì phải tự che nghĩa hoặc nhờ người khác hỏi.</li>
+        <li>Không cần tài khoản, không cần đồng bộ — chỉ cần một danh sách nhỏ và một bài kiểm tra nhanh.</li>
+      </ul>
+      <p class="muted">Đây là giả thuyết của nhóm cho bài tập 3 ngày; nhóm chưa phỏng vấn người dùng ngoài.</p>
+    </section>
+
+    <section class="slide">
+      <p class="kicker">2 · Solution</p>
+      <h2>Ba màn hình, một luồng</h2>
+      <div class="grid">
+        <div class="card"><h3>Tra từ</h3><p>Jisho qua backend, hiển thị từ, cách đọc và nghĩa.</p></div>
+        <div class="card"><h3>Từ vựng</h3><p>Lưu, sửa, xóa và tìm trong danh sách đã lưu.</p></div>
+        <div class="card"><h3>Quick Quiz</h3><p>Câu hỏi chỉ từ những từ đã lưu, chấm điểm và chỉ đáp án đúng.</p></div>
+        <div class="card"><h3>Không có</h3><p>Tài khoản, thanh toán, mạng xã hội, gamification.</p></div>
+      </div>
+    </section>
+
+    <section class="slide">
+      <p class="kicker">3 · Live demo</p>
+      <h2>Dictionary → Vocabulary → Quiz</h2>
+      <ul>
+        <li>Tra <code>学生</code> và lưu vào từ vựng.</li>
+        <li>Tìm lại từ đã lưu, sửa nghĩa.</li>
+        <li>Mở Quick Quiz, trả lời và xem điểm + đáp án đúng.</li>
+      </ul>
+      <p class="muted">URL công khai: chưa deploy (xem mục Next steps). Demo chạy trên máy local.</p>
+    </section>
+
+    <section class="slide">
+      <p class="kicker">4 · Architecture</p>
+      <h2>Ít thành phần, dễ giải thích</h2>
+      <div class="grid">
+        <div class="card"><h3>Client</h3><p>React + Vite + TypeScript, gọi API qua <code>VITE_API_URL</code>.</p></div>
+        <div class="card"><h3>Server</h3><p>Express + TypeScript, zod validation, CORS giới hạn, log JSON, <code>/health</code>.</p></div>
+        <div class="card"><h3>Data</h3><p>Prisma. SQLite khi học và test; PostgreSQL (Neon) khi deploy.</p></div>
+        <div class="card"><h3>External</h3><p>Jisho API gọi từ backend, có timeout 5 giây.</p></div>
+      </div>
+    </section>
+
+    <section class="slide">
+      <p class="kicker">5 · How we worked with agents</p>
+      <h2>CLAUDE.md, test-first, automation</h2>
+      <ul>
+        <li><code>CLAUDE.md</code> ngắn, có quy tắc rút ra từ lỗi thật (không sửa test cho pass).</li>
+        <li>Feature 3 làm test-first: commit test đỏ <code>dadbf48</code> trước khi implement.</li>
+        <li>2 automation: <code>/pr-description</code> và subagent <code>code-reviewer</code> chỉ đọc.</li>
+        <li>Một lỗi agent: tưởng <code>==</code> gây bug <code>?done=false</code>; nguyên nhân thật là <code>Boolean("false") === true</code>.</li>
+      </ul>
+    </section>
+
+    <section class="slide">
+      <p class="kicker">6 · Quality</p>
+      <h2>Đo được, không chỉ nói</h2>
+      <div class="stats">
+        <div class="stat"><b>49</b><span>unit/API test (38 server + 11 client)</span></div>
+        <div class="stat"><b>1</b><span>E2E Playwright (tạo → xem → xóa)</span></div>
+        <div class="stat"><b>5</b><span>bug seed đã sửa (5/5)</span></div>
+        <div class="stat"><b>4</b><span>lỗi bảo mật đã sửa + 1 advisory</span></div>
+      </div>
+      <p style="margin-top:28px">CI: lint → test → npm audit (production) → Playwright → Semgrep. Semgrep chưa chạy được trên máy Windows này.</p>
+    </section>
+
+    <section class="slide">
+      <p class="kicker">7 · Team</p>
+      <h2>Ai làm gì</h2>
+      <div class="grid">
+        <div class="card"><h3>Tiến Duy</h3><p>Tech Lead → QA/Test Lead: tích hợp, Git, test setup.</p></div>
+        <div class="card"><h3>Thanh Nguyên</h3><p>Product → Tech Lead: PRD, acceptance criteria.</p></div>
+        <div class="card"><h3>Quang Anh</h3><p>Security &amp; DevOps → Product: backend, DB, deploy config.</p></div>
+        <div class="card"><h3>Văn Thành</h3><p>Reviewer → Security &amp; DevOps: UI, review.</p></div>
+        <div class="card"><h3>Ngọc An</h3><p>QA → Reviewer: test, bug hunt, tài liệu.</p></div>
+        <div class="card"><h3>Tiếp theo</h3><p>Deploy thật, thu feedback lớp, cải thiện quiz.</p></div>
+      </div>
+    </section>
+
+    <section class="slide">
+      <p class="kicker">8 · Next steps</p>
+      <h2>Còn thiếu gì</h2>
+      <ul>
+        <li>Deploy Neon + Render + Vercel và điền URL công khai vào README.</li>
+        <li>Chạy incident drill và viết postmortem từ dữ liệu thật.</li>
+        <li>Thu feedback MVP thật và tạo issue <code>mvp-feedback</code>.</li>
+        <li>Nâng Vite + Vitest để đóng hai advisory dev-only.</li>
+      </ul>
+    </section>
+  </body>
+</html>

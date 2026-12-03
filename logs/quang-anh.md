@@ -64,3 +64,11 @@
 - **What I checked:** red output was `expected 204 to be 403`; after the fix the task still exists for the wrong user and is deleted by the owner.
 - **What was wrong / what I changed:** the original PATCH already had the check, which showed the intended pattern; the DELETE handler simply omitted it.
 - **What I learned:** Authorization must be checked per route, not assumed from a neighbouring handler.
+
+### 2026-12-03 – PostgreSQL and deploy configuration (Security & DevOps draft)
+- **Goal:** prepare Neon + Render + Vercel without creating paid resources.
+- **Key prompt(s):** "Create a PostgreSQL migration for the current schema; do not reuse the SQLite migration."
+- **What the agent did:** `server/prisma/postgres/schema.prisma`, an initial PostgreSQL migration, `render.yaml`, `client/vercel.json`, and the runbook with exact dashboard values.
+- **What I checked:** the migration DDL matches the Vocabulary model; the build/dev commands are correct for npm workspaces; no connection string is committed.
+- **What was wrong / what I changed:** SQLite and PostgreSQL need separate migration folders, so a sibling schema directory was used instead of editing the existing migration.
+- **What I learned:** Provider-specific migrations are not interchangeable; keep them side by side.

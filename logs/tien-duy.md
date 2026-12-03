@@ -72,3 +72,11 @@
 - **What I checked:** red run against the original source (8/9 failed), green run (12/12), full suite (38 server + 11 client).
 - **What was wrong / what I changed:** the agent's first hypothesis for bug 3 blamed the loose `==`; the real cause was `Boolean("false") === true`.
 - **What I learned:** Fixing a symptom before proving the cause wastes a pass.
+
+### 2026-12-03 – Lab09 production preparation (Tech Lead draft)
+- **Goal:** make the app deployable without changing the single-user behaviour.
+- **Key prompt(s):** "Switch Prisma to PostgreSQL for production while keeping SQLite for tests, add /health and JSON logs, and prepare deploy configs."
+- **What the agent did:** separate `server/prisma/postgres/` schema and migration, fail-fast config, request-id logging, health check, `render.yaml`, `client/vercel.json`, `VITE_API_URL`.
+- **What I checked:** ran the built server and captured five real log lines; tested health OK and 503; ran 52 tests, both builds and lint.
+- **What was wrong / what I changed:** the first log capture showed `"path":"/"` for mounted routes; the path is now captured before routing from `req.originalUrl`.
+- **What I learned:** Logs must be read, not just emitted; the first capture exposed their own bug.

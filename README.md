@@ -65,6 +65,23 @@ The teammate clone-and-run check required by Lab02 is still pending; record the 
 
 These roles are a proposal for the team to confirm and update, not a record of confirmed agreement.
 
+## Deployment (prepared, not deployed)
+
+| Service | URL | Status |
+|---|---|---|
+| Frontend (Vercel) | _pending_ | not deployed |
+| Backend (Render) | _pending_ | not deployed |
+| Health check | `GET /health` | works locally; 503 when the database is down |
+| Database | Neon PostgreSQL | configured in code, no project created |
+
+The production schema is `server/prisma/postgres/schema.prisma` with its own migration; SQLite
+is still used for local development and tests. Deployment steps, environment variables and the
+rollback procedure are in `docs/runbook.md`. Do not add a URL here until it is verified working.
+
+- Logs: one JSON line per request (`method`, `path`, `status`, `durationMs`, `requestId`).
+- Sample log output: `docs/structured-logs.txt`.
+- Demo Day slides: `docs/demo-day.pdf` (8 slides).
+
 ## Documentation
 
 - `docs/PRD.md` – product requirements and acceptance criteria
@@ -72,3 +89,8 @@ These roles are a proposal for the team to confirm and update, not a record of c
 - `docs/automations.md` – agent command, subagent and MCP configuration
 - `docs/lab06-ui.md` – UI options, design tokens, accessibility and MVP checkpoint
 - `docs/ui/` – UI option and final-app screenshots
+- `docs/security-report.md` – security triage and fixes
+- `docs/review-comparison.md` – human vs AI review study
+- `docs/bug-hunt.md` – seeded bug-hunt fixes
+- `docs/runbook.md` – operations runbook
+- `docs/postmortem-drill.md` – incident-drill template (drill not run)

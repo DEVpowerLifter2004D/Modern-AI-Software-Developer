@@ -64,3 +64,11 @@
 - **What I checked:** read `app.ts` CORS comment and `scoreQuiz`; asked whether the UI could ever produce the duplicate case (it cannot).
 - **What was wrong / what I changed:** the PRD does not state a maximum number of quiz questions; the 5-question limit remains an assumption for the Product owner to confirm.
 - **What I learned:** Review findings need a product rule to be judged, not just code reading.
+
+### 2026-12-03 – Release scope check (Product draft)
+- **Goal:** confirm all Must stories are complete before a release candidate.
+- **Key prompt(s):** "Map each of US-01..US-06 to the code and a test."
+- **What the agent did:** checked CRUD (US-01), dictionary (US-02), save-from-result (US-03), saved search (US-04), quiz (US-05) and score (US-06) against routes and tests.
+- **What I checked:** each story has at least one passing test; no Must story is missing.
+- **What was wrong / what I changed:** US-04 was missing from the integrated Lab03 baseline and was added in Lab04; recorded rather than hidden.
+- **What I learned:** A release checklist is a traceability exercise, not a demo.

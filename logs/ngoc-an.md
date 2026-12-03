@@ -64,3 +64,11 @@
 - **What I checked:** ran them against the original source (8 failed, 1 passed) and against the fixed source (9 passed); the instructor's 3 basic tests still pass.
 - **What was wrong / what I changed:** the "pages do not overlap" test passed even on the buggy code, so it was kept only as a companion to the page-1 test and noted as not sufficient alone.
 - **What I learned:** A test that passes on the buggy code proves nothing about that bug.
+
+### 2026-12-03 – Health and logging tests (QA draft)
+- **Goal:** prove the health check fails correctly and errors carry a request id.
+- **Key prompt(s):** "Test /health with a working and a failing database, and check X-Request-Id."
+- **What the agent did:** `server/tests/health.test.ts` with 3 tests, using a mocked rejected `$queryRaw`.
+- **What I checked:** 200 with `{status:'ok',db:'ok'}`, 503 with `{status:'error',db:'unavailable'}`, header matches the body `requestId`.
+- **What was wrong / what I changed:** the existing security test compared the whole error body and broke when `requestId` was added; it now uses `toMatchObject`.
+- **What I learned:** Adding a field to an error response is a breaking change for exact-match tests.

@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { apiUrl } from './lib/api'
 import { toVocabDraft, type DictionaryResult } from './lib/vocab'
 
 type Vocab = {
@@ -66,7 +67,7 @@ function App() {
   }, [])
 
   async function fetchVocabs() {
-    const res = await fetch(API_BASE)
+    const res = await fetch(apiUrl(API_BASE))
     const data = (await res.json()) as Vocab[]
     setVocabs(data)
   }
@@ -84,7 +85,7 @@ function App() {
     setSaveError('')
     setSearched(true)
     try {
-      const res = await fetch(`/api/dictionary/search?q=${encodeURIComponent(keyword)}`)
+      const res = await fetch(apiUrl(`/api/dictionary/search?q=${encodeURIComponent(keyword)}`))
       if (!res.ok) {
         setDictResults([])
         setDictError('Không thể kết nối từ điển. Vui lòng thử lại.')
@@ -128,14 +129,14 @@ function App() {
     if (vocabReading.trim()) body.reading = vocabReading.trim()
 
     if (editingId) {
-      await fetch(`${API_BASE}/${editingId}`, {
+      await fetch(apiUrl(`${API_BASE}/${editingId}`), {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(body),
       })
       setEditingId(null)
     } else {
-      await fetch(API_BASE, {
+      await fetch(apiUrl(API_BASE), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(body),
@@ -159,7 +160,7 @@ function App() {
 
   async function deleteVocab(id: string) {
     if (!confirm('Xóa từ này?')) return
-    await fetch(`${API_BASE}/${id}`, { method: 'DELETE' })
+    await fetch(apiUrl(`${API_BASE}/${id}`), { method: 'DELETE' })
     await fetchVocabs()
   }
 
@@ -189,7 +190,7 @@ function App() {
     setQuizQuestions([])
 
     try {
-      const res = await fetch('/api/quiz')
+      const res = await fetch(apiUrl('/api/quiz'))
       if (!res.ok) {
         const data = (await res.json().catch(() => ({}))) as { error?: string }
         setQuizError(data.error ?? 'Không thể tải quiz.')
@@ -206,7 +207,7 @@ function App() {
 
   async function finishQuiz(answers: QuizAnswer[]) {
     try {
-      const res = await fetch('/api/quiz/score', {
+      const res = await fetch(apiUrl('/api/quiz/score'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ answers }),

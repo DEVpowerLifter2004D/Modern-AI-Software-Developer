@@ -64,3 +64,11 @@
 - **What I checked:** the failing assertion `expected +0 to be 7` before the fix and the passing filter after it.
 - **What was wrong / what I changed:** the first hypothesis was rejected after reading the runtime value, and the note went into `docs/bug-hunt.md`.
 - **What I learned:** A hypothesis is only useful if you can state what evidence would disprove it.
+
+### 2026-12-03 – Client API URL (Reviewer draft)
+- **Goal:** let the same client build call a local or deployed backend.
+- **Key prompt(s):** "Route every fetch through one API base URL that comes from VITE_API_URL."
+- **What the agent did:** `client/src/lib/api.ts`, `vite-env.d.ts`, and replaced all fetch URLs in `App.tsx`.
+- **What I checked:** client tests still match `/api/vocab` with an empty base; the build succeeds; the Vercel config sets the env var.
+- **What was wrong / what I changed:** the first version appended `/api` twice; the helper now takes complete paths.
+- **What I learned:** One indirection point for the backend URL prevents a class of deploy bugs.
