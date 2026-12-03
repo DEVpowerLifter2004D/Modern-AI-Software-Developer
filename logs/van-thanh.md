@@ -22,3 +22,13 @@
 4. Your personal rules for using coding agents from now on (3–5 rules).
 
 > Leave this reflection blank until Session 10.
+
+## Session 04 entries (draft — member must confirm)
+
+### 2026-12-03 – UI labels and the save-from-dictionary flow (Reviewer draft)
+- **Goal:** make the vocabulary and dictionary forms usable with keyboard and role-based E2E locators.
+- **Key prompt(s):** "Add real labels to every input, show a clear error when a dictionary result has no English meaning, and keep the current layout."
+- **What the agent did:** added `<label htmlFor>` for dictionary query, word, reading, meaning and saved-vocabulary search, plus `role="alert"` messages in `client/src/App.tsx`.
+- **What I checked:** read the JSX diff; ran the Playwright flow with `getByLabel`/`getByRole` locators (passes).
+- **What was wrong / what I changed:** the save error was initially rendered only in the vocabulary view; moved it into the dictionary view as well.
+- **What I learned:** Accessible labels double as stable E2E locators.

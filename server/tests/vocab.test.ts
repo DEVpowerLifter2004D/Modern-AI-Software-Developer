@@ -103,12 +103,16 @@ describe('PUT /api/vocab/:id', () => {
     expect(res.body).toEqual({ error: expect.any(String) })
   })
 
-  it('rejects an invalid body with 400', async () => {
+  it('rejects an invalid body with a JSON 400 and keeps the stored entry', async () => {
     const created = await request(app).post('/api/vocab').send({ word: '学生', meaning: 'student' })
 
     const res = await request(app).put(`/api/vocab/${created.body.id}`).send({ word: '', meaning: '' })
 
     expect(res.status).toBe(400)
+    expect(res.body).toEqual({ error: expect.any(String) })
+
+    const unchanged = await request(app).get(`/api/vocab/${created.body.id}`)
+    expect(unchanged.body).toMatchObject({ word: '学生', meaning: 'student' })
   })
 })
 

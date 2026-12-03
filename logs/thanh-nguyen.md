@@ -22,3 +22,13 @@
 4. Your personal rules for using coding agents from now on (3–5 rules).
 
 > Leave this reflection blank until Session 10.
+
+## Session 04 entries (draft — member must confirm)
+
+### 2026-12-03 – Acceptance criteria review for US-03 and US-04 (Product draft)
+- **Goal:** turn PRD acceptance criteria into tests a reviewer can trace.
+- **Key prompt(s):** "For each acceptance criterion of US-03 and US-04, write one test that fails without the behaviour."
+- **What the agent did:** one test per criterion in `client/src/lib/vocab.test.ts`, `client/src/App.test.tsx` and `server/tests/vocab.test.ts`.
+- **What I checked:** mapped each test name back to `docs/PRD.md`; confirmed no test asserts behaviour the PRD does not require.
+- **What was wrong / what I changed:** the draft still needs the Product owner to confirm the "first meaning only" rule for saved dictionary results.
+- **What I learned:** A test name is a specification; vague names hide missing requirements.

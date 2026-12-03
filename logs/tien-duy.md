@@ -22,3 +22,21 @@
 4. Your personal rules for using coding agents from now on (3–5 rules).
 
 > Leave this reflection blank until Session 10.
+
+## Session 04 entries (draft — member must confirm)
+
+### 2026-12-03 – Lab04 test setup and integration (Tech Lead draft)
+- **Goal:** split the Express app from the listener so API tests can import it, and keep one green test command for the team.
+- **Key prompt(s):** "Set up Vitest + Supertest for the server, export the app from server/src/app.ts without listen, use a separate SQLite test database."
+- **What the agent did:** created `server/src/app.ts`, moved routing out of `server/src/index.ts`, added `server/vitest.config.ts`, `server/tests/global-setup.ts` and `server/tests/setup.ts`; root `npm test` now runs server then client.
+- **What I checked:** reviewed the app/index split; ran `npm test` (23 server + 10 client tests pass) and `npm run test:e2e` (1 pass).
+- **What was wrong / what I changed:** integration draft only — the member must re-run the commands and confirm before this entry is submitted.
+- **What I learned:** Exporting the app is a one-file change that unlocks the whole API suite.
+
+### 2026-12-03 – Feature 3 (US-03) test-first coordination (Tech Lead draft)
+- **Goal:** prove the save-from-dictionary guard was built from failing acceptance tests.
+- **Key prompt(s):** "Implement US-03 so the tests pass. Do not modify the test files."
+- **What the agent did:** wrote the failing tests in commit `dadbf48`, then implemented `client/src/lib/vocab.ts` and the dictionary save handler in `client/src/App.tsx`.
+- **What I checked:** red run output (module `../src/app.js` missing), then green run; read the implementation diff for special-cased test data.
+- **What was wrong / what I changed:** the save error was not rendered on the dictionary screen; the agent fixed it after the failing client test showed it.
+- **What I learned:** Red output must be captured before implementation or the TDD claim is not evidence.

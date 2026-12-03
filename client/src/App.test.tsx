@@ -88,4 +88,19 @@ describe('App', () => {
       expect(postCall?.[1]?.method ?? 'GET').not.toBe('POST')
     })
   })
+
+  it('filters saved vocabulary by meaning', async () => {
+    render(<App />)
+    await userEvent.click(screen.getByRole('button', { name: 'Từ vựng' }))
+    await screen.findByText('学生')
+
+    await userEvent.type(screen.getByLabelText('Tìm trong từ vựng đã lưu'), 'stud')
+    expect(screen.getByText('学生')).toBeInTheDocument()
+
+    await userEvent.clear(screen.getByLabelText('Tìm trong từ vựng đã lưu'))
+    await userEvent.type(screen.getByLabelText('Tìm trong từ vựng đã lưu'), 'xyz')
+
+    expect(screen.getByText(/Không có từ nào khớp/)).toBeInTheDocument()
+    expect(screen.queryByText('学生')).not.toBeInTheDocument()
+  })
 })

@@ -1,6 +1,6 @@
 import { Router } from 'express'
 import prisma from '../lib/prisma.js'
-import { vocabSchema } from '../lib/validation.js'
+import { firstValidationMessage, vocabSchema } from '../lib/validation.js'
 
 export const vocabRouter = Router()
 
@@ -21,7 +21,7 @@ vocabRouter.get('/:id', async (req, res) => {
 vocabRouter.post('/', async (req, res) => {
   const parsed = vocabSchema.safeParse(req.body)
   if (!parsed.success) {
-    res.status(400).json({ error: 'Dữ liệu không hợp lệ' })
+    res.status(400).json({ error: firstValidationMessage(parsed.error) })
     return
   }
   const item = await prisma.vocabulary.create({ data: parsed.data })
@@ -31,7 +31,7 @@ vocabRouter.post('/', async (req, res) => {
 vocabRouter.put('/:id', async (req, res) => {
   const parsed = vocabSchema.safeParse(req.body)
   if (!parsed.success) {
-    res.status(400).json({ error: 'Dữ liệu không hợp lệ' })
+    res.status(400).json({ error: firstValidationMessage(parsed.error) })
     return
   }
   try {

@@ -22,3 +22,13 @@
 4. Your personal rules for using coding agents from now on (3–5 rules).
 
 > Leave this reflection blank until Session 10.
+
+## Session 04 entries (draft — member must confirm)
+
+### 2026-12-03 – Test database isolation (Security & DevOps draft)
+- **Goal:** keep tests away from the development database and make E2E repeatable.
+- **Key prompt(s):** "Use a separate SQLite test database and reset it before the test run."
+- **What the agent did:** `server/tests/global-setup.ts` recreates `prisma/test.db` with `prisma db push`; Playwright does the same for `prisma/e2e.db`; `.gitignore` already excludes `*.db`.
+- **What I checked:** confirmed `server/prisma/dev.db` is not referenced by tests; checked the two setup files; ran both suites.
+- **What was wrong / what I changed:** the first draft set `DATABASE_URL` inside the test file, after Prisma had been imported — moved to `setupFiles`.
+- **What I learned:** Environment variables for a database must be set before the client module loads.

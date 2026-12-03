@@ -22,3 +22,13 @@
 4. Your personal rules for using coding agents from now on (3–5 rules).
 
 > Leave this reflection blank until Session 10.
+
+## Session 04 entries (draft — member must confirm)
+
+### 2026-12-03 – Test suite, weak-test hunt and E2E (QA draft)
+- **Goal:** reach at least 10 meaningful unit/API tests plus one E2E flow, and remove one weak test.
+- **Key prompt(s):** "Propose edge cases for vocabulary CRUD and the dictionary proxy. Use role-based locators for the E2E test."
+- **What the agent did:** 23 server tests, 10 client tests, the E2E spec `e2e/vocab.spec.ts`, and the Playwright config with both dev servers.
+- **What I checked:** ran `npm test` (33 pass) and `npm run test:e2e` (1 pass); inspected the failing red run before implementation.
+- **What was wrong / what I changed:** `PUT /api/vocab/:id` invalid-body test only checked the status code; replaced it with a JSON error assertion plus a read-back that the row is unchanged.
+- **What I learned:** A status-only assertion can pass on a broken endpoint; assert the body and the stored state.
