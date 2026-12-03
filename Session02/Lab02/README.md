@@ -1,10 +1,10 @@
 # Nihongo Quick
 
-Japanese vocabulary app with a React + Vite + TypeScript client and an Express + TypeScript API. Vocabulary is stored in SQLite through Prisma; dictionary search is proxied by the API to Jisho.
+Single-user Japanese vocabulary app with Jisho dictionary search, vocabulary CRUD, and a Quick Quiz. The current source uses React, Vite, TypeScript, Express, Prisma, and SQLite.
 
 ## Requirements
 
-- Node.js 20 or later
+- Node.js 22.13 or later
 - npm
 
 ## Install and run (PowerShell)
@@ -22,21 +22,33 @@ Set-Location ..
 npm run dev
 ```
 
-The server reads `server/.env`. The example sets `DATABASE_URL="file:./dev.db"`; Prisma resolves this SQLite path relative to `server/prisma/schema.prisma`, so the local database is `server/prisma/dev.db`. The `New-Item` step creates the empty SQLite file for a clean first migration.
+`server/.env` must contain `DATABASE_URL="file:./dev.db"`. Prisma resolves that path against `server/prisma/schema.prisma`, so the local database is `server/prisma/dev.db`. The empty file is ignored by Git. Do not put secrets in `.env.example`.
 
 - Client: http://localhost:5173
 - API: http://localhost:3000
 
-## Build and test commands
+## Build, test, and lint
 
 ```powershell
 npm run build --workspace=server
 npm run build --workspace=client
 npm test
+npm run lint
 ```
 
-`npm test` runs the server Vitest script. No lint script is currently configured.
+`npm test` runs the server Vitest tests. `npm run lint` runs ESLint over the client and server TypeScript source.
 
 ## Database changes
 
-Update `server/prisma/schema.prisma`, then run `npx prisma migrate dev --name <change>` from `server/`. Commit migration SQL files; do not commit the local SQLite database.
+From `server/`, run `npx prisma migrate dev --name <change>` after editing `prisma/schema.prisma`. Keep migration SQL in Git; never commit local `.db` files.
+
+## Manual vocabulary CRUD checklist
+
+- [ ] Create a vocabulary entry and confirm it appears in the list.
+- [ ] Reload the app and confirm the entry remains in SQLite.
+- [ ] Open the entry by ID through `GET /api/vocab/:id`.
+- [ ] Edit the entry and confirm the updated values appear after reload.
+- [ ] Delete the entry and confirm it is absent after reload.
+- [ ] Submit empty required fields and confirm HTTP 400 with `{ "error": "..." }`.
+
+The teammate clone-and-run check required by Lab02 is still pending; record the teammate and actual result after it is performed.

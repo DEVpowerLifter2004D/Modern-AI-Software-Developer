@@ -2,14 +2,20 @@
   "name": "nihongo-quick",
   "version": "1.0.0",
   "private": true,
-  "workspaces": ["client", "server"],
+  "workspaces": [
+    "client",
+    "server"
+  ],
   "scripts": {
     "dev": "concurrently \"npm run dev --workspace=server\" \"npm run dev --workspace=client\"",
     "test": "npm test --workspace=server",
-    "lint": "eslint .",
+    "lint": "eslint client/src server/src --ext .ts,.tsx",
     "postinstall": "npm run build --workspace=server"
   },
   "devDependencies": {
-    "concurrently": "^8.2.2"
+    "@eslint/js": "10.0.1",
+    "concurrently": "^8.2.2",
+    "eslint": "10.16.0",
+    "typescript-eslint": "8.74.0"
   }
 }
