@@ -4,7 +4,6 @@
   "private": true,
   "workspaces": ["client", "server"],
   "scripts": {
-    "install": "npm install",
     "dev": "concurrently \"npm run dev --workspace=server\" \"npm run dev --workspace=client\"",
     "test": "npm test --workspace=server",
     "lint": "eslint .",
