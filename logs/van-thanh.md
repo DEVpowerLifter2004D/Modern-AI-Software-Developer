@@ -72,3 +72,15 @@
 - **What I checked:** client tests still match `/api/vocab` with an empty base; the build succeeds; the Vercel config sets the env var.
 - **What was wrong / what I changed:** the first version appended `/api` twice; the helper now takes complete paths.
 - **What I learned:** One indirection point for the backend URL prevents a class of deploy bugs.
+
+## Final reflection – Văn Thành (draft, needs my confirmation)
+- **What I learned about working with AI:** UI work needs a visual check; the agent cannot see the
+  result, so a screenshot or the running app is the only proof.
+- **Where AI helped most:** producing two comparable prototypes and the first version of the card UI
+  and design tokens, which I then adjusted.
+- **One AI mistake I caught:** the active tab was invisible after the card redesign — the agent had
+  dropped the selected style. Only the screenshot showed it.
+- **How I checked:** 375 px width, keyboard tab order, focus ring, contrast values, and one full
+  E2E run of the create → see → delete flow.
+- **When I trust it / when I do not:** I trust it for layout variants to choose from; I do not trust
+  its opinion that something "looks good".

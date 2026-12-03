@@ -72,3 +72,14 @@
 - **What I checked:** each story has at least one passing test; no Must story is missing.
 - **What was wrong / what I changed:** US-04 was missing from the integrated Lab03 baseline and was added in Lab04; recorded rather than hidden.
 - **What I learned:** A release checklist is a traceability exercise, not a demo.
+
+## Final reflection – Thanh Nguyên (draft, needs my confirmation)
+- **What I learned about working with AI:** a precise acceptance criterion is a better prompt than a
+  long description; the agent follows the criterion, not the intention behind it.
+- **Where AI helped most:** checking all six Must stories against routes and tests, and drafting the
+  PRD sections I then edited for scope.
+- **One AI mistake I caught:** an early PRD draft invented user research we never did. I removed it;
+  the final report says the user hypothesis is unvalidated.
+- **How I checked:** traced each story to a screen and a passing test; rejected anything without one.
+- **When I trust it / when I do not:** I trust it to summarise what exists; I do not trust it to
+  describe users, priorities or feedback we have not collected.

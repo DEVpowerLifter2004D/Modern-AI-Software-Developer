@@ -82,6 +82,21 @@ rollback procedure are in `docs/runbook.md`. Do not add a URL here until it is v
 - Sample log output: `docs/structured-logs.txt`.
 - Demo Day slides: `docs/demo-day.pdf` (8 slides).
 
+## Final submission
+
+- Final report: `docs/final-report.md`
+- Demo Day slides (8): `docs/demo-day.pdf`
+- 7-minute demo script, Q&A and backup plan: `docs/demo-day-script.md`
+- Engineering logs: `logs/` (five members, reflections are drafts until each confirms)
+- Release: git tag `v1.0` on the `feature/session10-lab10` commit (local only)
+- Live demo: **no public URL — the app is not deployed**
+
+## Quality snapshot
+
+- 52 unit/API tests (41 server, 11 client) and 1 Playwright E2E flow.
+- `npm test`, `npm run test:e2e`, both builds and `npm run lint` pass on the release commit.
+- Security fixes and triage: `docs/security-report.md`; seeded bug hunt: `docs/bug-hunt.md`.
+
 ## Documentation
 
 - `docs/PRD.md` – product requirements and acceptance criteria

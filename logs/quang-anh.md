@@ -72,3 +72,16 @@
 - **What I checked:** the migration DDL matches the Vocabulary model; the build/dev commands are correct for npm workspaces; no connection string is committed.
 - **What was wrong / what I changed:** SQLite and PostgreSQL need separate migration folders, so a sibling schema directory was used instead of editing the existing migration.
 - **What I learned:** Provider-specific migrations are not interchangeable; keep them side by side.
+
+## Final reflection – Quang Anh (draft, needs my confirmation)
+- **What I learned about working with AI:** configuration and infrastructure text is where the agent
+  sounds most confident and is easiest to get subtly wrong, so every command it produced was read
+  before it was run.
+- **Where AI helped most:** the PostgreSQL schema/migration split, the fail-fast config, and the
+  runbook tables with exact dashboard values.
+- **One AI mistake I caught:** it first wanted to reuse the SQLite migration for PostgreSQL, which
+  would not apply; a separate `postgres/` schema and migration were created instead.
+- **How I checked:** compared the migration DDL with the Prisma model, ran the built server, and
+  confirmed no connection string is in Git.
+- **When I trust it / when I do not:** I trust it for boilerplate I can diff; I do not trust it for
+  deploy steps I cannot execute on this machine — those stay marked "not deployed".

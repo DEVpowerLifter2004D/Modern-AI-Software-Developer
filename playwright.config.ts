@@ -1,6 +1,9 @@
 import { defineConfig, devices } from '@playwright/test'
 
-const e2eDatabaseUrl = 'file:./e2e.db'
+// A fresh database per run: Windows can keep an old e2e.db locked after a crashed
+// run, which would make deleting it fail before the tests even start.
+const e2eDatabaseUrl = `file:./e2e-${Date.now()}.db`
+process.env.E2E_DATABASE_URL = e2eDatabaseUrl
 
 export default defineConfig({
   testDir: './e2e',

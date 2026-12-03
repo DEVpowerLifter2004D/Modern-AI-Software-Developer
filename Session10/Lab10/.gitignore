@@ -1,0 +1,22 @@
+.env
+.env.local
+node_modules/
+dist/
+build/
+*.log
+coverage/
+.prisma/
+*.sqlite
+*.sqlite3
+*.db
+*.db-journal
+.DS_Store
+.vscode/
+.idea/
+*.tsbuildinfo
+test-results/
+playwright-report/
+
+# Per-run E2E databases
+server/prisma/e2e-*.db
+server/prisma/e2e-*.db-journal

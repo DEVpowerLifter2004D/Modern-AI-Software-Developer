@@ -16,3 +16,7 @@ coverage/
 *.tsbuildinfo
 test-results/
 playwright-report/
+
+# Per-run E2E databases
+server/prisma/e2e-*.db
+server/prisma/e2e-*.db-journal

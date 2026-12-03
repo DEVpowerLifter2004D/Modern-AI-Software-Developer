@@ -72,3 +72,15 @@
 - **What I checked:** 200 with `{status:'ok',db:'ok'}`, 503 with `{status:'error',db:'unavailable'}`, header matches the body `requestId`.
 - **What was wrong / what I changed:** the existing security test compared the whole error body and broke when `requestId` was added; it now uses `toMatchObject`.
 - **What I learned:** Adding a field to an error response is a breaking change for exact-match tests.
+
+## Final reflection – Ngọc An (draft, needs my confirmation)
+- **What I learned about working with AI:** tests are the cheapest way to keep an agent honest — a
+  failing assertion is harder to argue with than a paragraph of explanation.
+- **Where AI helped most:** generating the first drafts of unit tests and the regression tests for
+  the five seeded bugs, which I reviewed for meaning rather than count.
+- **One AI mistake I caught:** a test asserted only that the list rendered, so it passed even when
+  the saved word was missing. I strengthened it to assert the word text.
+- **How I checked:** ran the suite red first where the feature was missing, then green after the fix;
+  never edited an acceptance test to make it pass.
+- **When I trust it / when I do not:** I trust it to write a test that matches a stated criterion; I
+  do not trust a green suite until I have seen at least one test fail for the right reason.

@@ -1,0 +1,6 @@
+{"level":30,"msg":"server listening","port":3100,"env":"development"}
+{"level":30,"method":"GET","path":"/health","status":200,"durationMs":15,"requestId":"9a9750ee-a1b0-4e2b-9461-e837ed1c045f"}
+{"level":30,"method":"GET","path":"/api/vocab","status":200,"durationMs":4,"requestId":"a7722269-2f5c-46bc-a166-58dd69e0a188"}
+{"level":30,"method":"POST","path":"/api/vocab","status":400,"durationMs":12,"requestId":"78aeacf9-393f-4503-9a14-07c67a8bfd2f"}
+{"level":30,"method":"POST","path":"/api/vocab","status":400,"durationMs":2,"requestId":"993f0b95-7c41-4bb7-9503-af9eec377980"}
+{"level":30,"method":"GET","path":"/api/dictionary/search","status":400,"durationMs":1,"requestId":"41dc01e5-33bb-4c04-9313-a66de4d9a31c"}

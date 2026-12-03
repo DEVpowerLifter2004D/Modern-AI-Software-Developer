@@ -80,3 +80,15 @@
 - **What I checked:** ran the built server and captured five real log lines; tested health OK and 503; ran 52 tests, both builds and lint.
 - **What was wrong / what I changed:** the first log capture showed `"path":"/"` for mounted routes; the path is now captured before routing from `req.originalUrl`.
 - **What I learned:** Logs must be read, not just emitted; the first capture exposed their own bug.
+
+## Final reflection – Tiến Duy (draft, needs my confirmation)
+- **What I learned about working with AI:** the agent is excellent at turning a clear acceptance
+  criterion into working code, and unreliable at deciding whether the result is correct. Every
+  session ended with me running something — a test, a build, a real request — before believing it.
+- **Where AI helped most:** scaffolding the test setup, splitting the SQLite and PostgreSQL schemas,
+  and writing the long documentation drafts from the real diffs.
+- **One AI mistake I caught:** it reported that the Lab 09 request logs were fine; opening the log
+  file showed `"path":"/"` on every route. Capturing `req.originalUrl` before routing fixed it.
+- **How I checked:** read the actual output, not the summary; reran the affected test after each fix.
+- **When I trust it / when I do not:** I trust it for mechanical, verifiable work with a command that
+  proves it. I do not trust its root-cause explanations or any "done" claim without evidence.
