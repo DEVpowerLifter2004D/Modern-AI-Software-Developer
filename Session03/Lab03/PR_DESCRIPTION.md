@@ -1,42 +1,42 @@
 ## What & why
 
-Lab02 M1 submission for Nihongo Quick: problem statement, six-story PRD draft, agent context, React/Express/Prisma/SQLite scaffold, Vocabulary CRUD, migration, and setup instructions. Adds the required `GET /api/vocab/:id` route and minimal working Vitest/ESLint commands.
+Lab03 submission snapshot for Nihongo Quick. This branch carries the corrected Lab02 baseline and records two proposed Must stories, US-02 (Jisho result rendering) and US-04 (search saved vocabulary), as plans. Neither story has been implemented on its feature branch yet.
 
 ## How it was built
 
-- Agent used: Codex for this correction pass. The earlier scaffold's agent and permission mode are not reliably recorded in Git; team confirmation is needed.
-- Key prompt / plan summary: read the original Lab02 requirements, inspect the existing implementation, preserve it, and fix only the missing CRUD route, documentation, tests, and lint setup.
-- Human product/spec review of the PRD is still pending.
+- Agent used for this correction pass: Codex. Claude Code plan mode was required for the two stories, but the local Claude CLI was unauthenticated (`Not logged in`), so no Claude plan session or human approval is claimed.
+- The saved plans describe the smallest proposed changes and manual verification steps. Teammates must review and approve each plan before implementation.
+- Human review, individual contributions, and team roles remain for the named members to confirm.
 
-## Acceptance criteria
+## Included baseline fixes
 
-- Given a valid vocabulary entry, when it is created, then it is returned, listed, and persisted in SQLite.
-- Given an existing ID, when it is fetched, updated, or deleted, then the corresponding entry is returned or changed/removed; an unknown ID returns HTTP 404 JSON.
-- Given an empty required field, when it is submitted, then the API returns HTTP 400 JSON and creates no entry.
+- Prisma Client uses a default export.
+- Jisho requests go through the backend using query parameter `q`, `Accept: application/json`, and `User-Agent: NihongoQuick/1.0`.
+- TypeScript and build configuration fixes are included.
+- Vocabulary CRUD includes `GET /api/vocab/:id` and JSON validation/not-found responses.
 
-## How it was tested
+## Baseline verification performed
 
-- `npm test`: passed, 2 schema-validation tests.
-- `npm ci`: completed, including the server TypeScript postinstall build.
+- `npm ci`: passed; postinstall server build passed.
+- `npm test`: passed, 2 validation tests.
 - `npm run lint`: passed.
-- `npm run build --workspace=server`: passed.
-- `npm run build --workspace=client`: passed.
-- `npx prisma migrate dev`: passed; database was already in sync.
-- `npx prisma generate`: passed after stopping the running dev server so Windows could replace the Prisma query engine file.
-- Manual API check: POST, GET list, GET by ID, PUT, DELETE passed; empty required field returned HTTP 400; GET after deletion returned HTTP 404.
-- Jisho backend proxy: `q=student` returned HTTP 200 JSON with 20 results; first result was 学生 / がくせい / “student”.
-- Teammate clone-and-run check: not performed; a teammate must record the actual result.
+- Client and server production builds: passed.
+- Prisma migration status and `migrate dev`: passed against the local migrated SQLite database; `prisma generate` passed.
+- Manual API checks: create, list, get by ID, update, invalid create (400), delete, and get after deletion (404) passed.
+- Live `GET /api/dictionary/search?q=student`: HTTP 200 JSON, 20 results; first Japanese entry was `学生`.
+- The current UI does not yet map Jisho's `japanese[0]` response shape correctly; this is the proposed US-02 work and remains incomplete.
+- No verification result is claimed for US-02 or US-04 implementation.
 
-## Review checklist (reviewer)
+## Review checklist
 
-- [ ] I read every changed line and understand it.
-- [ ] Acceptance criteria in the PRD are met.
-- [ ] No secrets, debug leftovers, or unrelated changes are included.
-- [ ] Errors and edge cases are handled.
-- [ ] Another team member completed the required review and comments.
+- [ ] A team member reviewed the Lab03 changes.
+- [ ] For each story PR, another member left at least one question and one suggestion, resolved both, and approved.
+- [ ] Manual acceptance criteria were checked and results recorded in the story PR descriptions.
+- [ ] Every member confirmed their own AI Engineering Log entry and LMS exit ticket.
 
-## Notes / trade-offs / follow-ups
+## Pending
 
-- The six Must stories and Problem Statement are drafts pending team confirmation; no human approval is claimed.
-- Proposed team roles and criterion ownership are drafts; IDs and personal claims remain for members to confirm.
-- Keep this PR open until teammate review, PRD human pass, and clone-and-run check are completed.
+- Complete Claude Code Plan mode and pair approval for US-02 and US-04.
+- Implement each story on its own branch, verify it, and open a separate PR.
+- Complete actual human reviews and merges; do not bypass required reviews.
+- Complete each member's AI Engineering Log and LMS exit ticket without fabricated claims.
