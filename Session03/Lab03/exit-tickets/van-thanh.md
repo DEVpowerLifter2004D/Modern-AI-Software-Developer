@@ -1,13 +1,13 @@
 # Lab03 exit ticket draft — Văn Thành
 
-**Proposed role:** Reviewer (confirm).
+**Proposed role:** Reviewer (member confirmation required).
 
-**Diff line candidate** (`Session02/Lab02/server/src/routes/vacab.ts`):
+**Diff line candidate** (`Session03/Lab03/client/src/App.tsx`):
 
 ```ts
-import prisma from '../lib/prisma.js'
+      .some((value) => value.toLowerCase().includes(normalizedVocabSearch)),
 ```
 
-**Draft explanation:** The import now matches the Prisma module's default export, fixing the named-import mismatch at runtime/build time.
+**Draft explanation:** The saved-list filter checks each entry's word, reading, and meaning without case sensitivity.
 
-- [ ] Văn Thành confirms he personally changed or rejected this exact line and will submit his own ticket to the LMS.
+- [ ] Member confirms personally changing or rejecting this line and submits the ticket to the LMS.

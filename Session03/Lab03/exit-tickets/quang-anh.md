@@ -1,13 +1,13 @@
 # Lab03 exit ticket draft — Quang Anh
 
-**Proposed role:** Security & DevOps Lead (confirm).
+**Proposed role:** Security & DevOps Lead (member confirmation required).
 
-**Diff line candidate** (`Session02/Lab02/server/src/index.ts`):
+**Diff line candidate** (`Session03/Lab03/server/src/index.ts`):
 
 ```ts
-if (!response.ok || !response.headers.get('content-type')?.includes('application/json')) {
+japanese?: Array<{
 ```
 
-**Draft explanation:** Checking upstream status and content type prevents an HTML error page from being treated as valid Jisho JSON.
+**Draft explanation:** The server response type now represents Jisho's nested Japanese entry instead of assuming top-level word fields.
 
-- [ ] Quang Anh confirms he personally changed or rejected this exact line and will submit his own ticket to the LMS.
+- [ ] Member confirms personally changing or rejecting this line and submits the ticket to the LMS.

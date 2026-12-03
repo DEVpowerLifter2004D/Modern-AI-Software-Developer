@@ -1,13 +1,13 @@
 # Lab03 exit ticket draft — Tiến Duy
 
-**Proposed role:** Tech Lead (confirm).
+**Proposed role:** Tech Lead (member confirmation required).
 
-**Diff line candidate** (`Session02/Lab02/server/src/index.ts`):
+**Diff line candidate** (`Session03/Lab03/client/src/App.tsx`):
 
 ```ts
-'User-Agent': 'NihongoQuick/1.0',
+const word = japanese?.word || item.slug
 ```
 
-**Draft explanation:** Jisho rejected Node's default request, so the backend identifies this client with a User-Agent when requesting the real API.
+**Draft explanation:** This reads the Japanese form from Jisho's nested result and uses the slug only when a word field is absent.
 
-- [ ] Tiến Duy confirms he personally changed or rejected this exact line and will submit his own ticket to the LMS.
+- [ ] Member confirms personally changing or rejecting this line and submits the ticket to the LMS.

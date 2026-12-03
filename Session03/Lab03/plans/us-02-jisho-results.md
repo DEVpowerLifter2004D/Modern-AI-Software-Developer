@@ -1,6 +1,6 @@
 # Draft plan – US-02: Search Japanese–English vocabulary
 
-**Status:** Existing plan refined for implementation. The user authorized implementation from this plan. Claude Code itself is not authenticated, so this is not represented as a Claude plan-mode session or a pair's human approval.
+**Status:** Implemented in local commit `531e315` and integrated into the local submission branch. The user authorized implementation from this plan. Claude Code plan mode and pair review were not performed or claimed. Manual acceptance verification is pending.
 
 ## Baseline finding
 

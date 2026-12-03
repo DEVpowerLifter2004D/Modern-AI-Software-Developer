@@ -1,17 +1,17 @@
 # AI Engineering Log – Văn Thành (Nihongo Quick; proposed Reviewer — confirm)
 
-> Individual. File: `logs/van-thanh.md` in the team repo. At least **one entry per week** from Session 3.
-> Complete and personally confirm the entry before submission. Do not claim work or checks you did not perform.
+> Draft entry based on the actual local story diffs. It does not assert that Văn Thành performed a review. Confirm or replace personal details before submission.
 
-## Entry template (copy for each entry)
+## Entry
 
-### [Member: enter date] – [Member: enter task / user story]
-- **Goal:** [Member: describe your own goal.]
-- **Key prompt(s):** [Member: paste the prompt you actually used.]
-- **What the agent did:** [Member: record the actual change and commit/diff if known.]
-- **What I checked:** [Member: record only checks you personally performed.]
-- **What was wrong / what I changed:** [Member: describe your own correction, or write “Nothing” if accurate.]
-- **What I learned:** [Member: write your own learning.]
+### 2026-12-03 – Draft: review US-02 and US-04 scope
+- **Goal:** Proposed responsibility: inspect the two story diffs against their acceptance criteria and flag unrelated changes before any human approval.
+- **Key prompt(s):** User instruction to Codex: keep one user story per branch, review the diff, and remove unrelated changes; do not create reviews or run test/build/lint commands. This is not attributed as Văn Thành's personal prompt.
+- **What the agent did:** Prepared separate US-02 and US-04 commits, then integrated each into the local submission branch. US-02 changes Jisho response mapping; US-04 filters saved vocabulary. No human review was created.
+- **What I checked:** Codex read the diffs and confirmed only the planned files changed for each story. No test, build, lint, or human review occurred. Văn Thành must record his own review and comments if he performs them.
+- **What was wrong / what I changed:** The baseline had a Jisho field-shape mismatch and no saved-list search. Codex corrected those story gaps; Văn Thành's personal review/contribution remains unconfirmed.
+- **What I learned:** Draft lesson: review one story at a time and compare each changed line to its acceptance criteria.
+- **Collaboration:** Proposed pairing with Thanh Nguyên for US-04 review. No collaboration session is claimed here.
 
 ---
 

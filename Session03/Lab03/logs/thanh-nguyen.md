@@ -1,17 +1,17 @@
 # AI Engineering Log – Thanh Nguyên (Nihongo Quick; proposed Product/Spec Owner — confirm)
 
-> Individual. File: `logs/thanh-nguyen.md` in the team repo. At least **one entry per week** from Session 3.
-> Complete and personally confirm the entry before submission. Do not claim work or checks you did not perform.
+> Draft entry based on the actual local US-04 change. It does not assert that Thanh Nguyên personally prompted, edited, or reviewed it. Confirm or replace personal details before submission.
 
-## Entry template (copy for each entry)
+## Entry
 
-### [Member: enter date] – [Member: enter task / user story]
-- **Goal:** [Member: describe your own goal.]
-- **Key prompt(s):** [Member: paste the prompt you actually used.]
-- **What the agent did:** [Member: record the actual change and commit/diff if known.]
-- **What I checked:** [Member: record only checks you personally performed.]
-- **What was wrong / what I changed:** [Member: describe your own correction, or write “Nothing” if accurate.]
-- **What I learned:** [Member: write your own learning.]
+### 2026-12-03 – Draft: US-04 search saved vocabulary
+- **Goal:** Proposed responsibility: let the learner find saved entries by word, reading, or meaning, with a clear no-match state.
+- **Key prompt(s):** User instruction to Codex: implement US-04 from the saved plan with client-side filtering only; avoid API/schema/dependency changes and do not run test, build, or lint commands. This is not attributed as Thanh Nguyên's personal prompt.
+- **What the agent did:** Added a search field and case-insensitive filtering over the existing vocabulary array, including an empty-result message. An empty query shows the full list. Local story commit: `a269350`.
+- **What I checked:** Codex reviewed the changed `App.tsx` diff for scope. No test, build, lint, or manual UI check was run. Thanh Nguyên must add only the checks she personally performs.
+- **What was wrong / what I changed:** The original list rendered every saved entry and had no search field. Codex added the behavior from the acceptance criteria; Thanh Nguyên's personal contribution needs confirmation.
+- **What I learned:** Draft lesson: make each search field and the no-match behavior explicit in acceptance criteria.
+- **Collaboration:** Proposed pairing with Văn Thành to review the acceptance criteria and the small UI diff. No pair review is claimed here.
 
 ---
 

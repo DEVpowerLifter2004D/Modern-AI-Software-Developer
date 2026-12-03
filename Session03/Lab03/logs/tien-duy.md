@@ -1,17 +1,17 @@
 # AI Engineering Log – Tiến Duy (Nihongo Quick; proposed Tech Lead — confirm)
 
-> Individual. File: `logs/tien-duy.md` in the team repo. At least **one entry per week** from Session 3.
-> Complete and personally confirm the entry before submission. Do not claim work or checks you did not perform.
+> Draft entry based on the actual local US-02 change. It does not assert that Tiến Duy personally prompted, edited, or reviewed it. Confirm or replace personal details before submission.
 
-## Entry template (copy for each entry)
+## Entry
 
-### [Member: enter date] – [Member: enter task / user story]
-- **Goal:** [Member: describe your own goal.]
-- **Key prompt(s):** [Member: paste the prompt you actually used.]
-- **What the agent did:** [Member: record the actual change and commit/diff if known.]
-- **What I checked:** [Member: record only checks you personally performed.]
-- **What was wrong / what I changed:** [Member: describe your own correction, or write “Nothing” if accurate.]
-- **What I learned:** [Member: write your own learning.]
+### 2026-12-03 – Draft: US-02 Jisho result rendering
+- **Goal:** Proposed responsibility: align the dictionary result display with Jisho's real response so the learner can read and save the Japanese form, reading, and meaning.
+- **Key prompt(s):** User instruction to Codex: use the prepared US-02 plan, keep the change small, read the diff, and leave manual acceptance checks for the user. This is not attributed as Tiến Duy's personal prompt.
+- **What the agent did:** Added a typed Jisho result shape and changed the UI and save-form prefill to read `word` and `reading` from `japanese[0]`; updated the server response type. Local story commit: `531e315`.
+- **What I checked:** Codex reviewed the changed files with `git diff`. No test, build, lint, or manual browser check was run. Tiến Duy must add only the checks he personally performs.
+- **What was wrong / what I changed:** The previous UI expected top-level `item.word` and `item.reading`, although the actual response nests those values under `japanese`. Codex corrected the mapping; Tiến Duy's personal contribution needs confirmation.
+- **What I learned:** Draft lesson: inspect a real API response before writing the client type or rendering path.
+- **Collaboration:** Proposed pairing with Quang Anh to compare the API response contract. No pair review is claimed here.
 
 ---
 

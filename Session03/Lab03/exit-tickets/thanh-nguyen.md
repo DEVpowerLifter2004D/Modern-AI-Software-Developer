@@ -1,13 +1,13 @@
 # Lab03 exit ticket draft — Thanh Nguyên
 
-**Proposed role:** Product/Spec Owner (confirm).
+**Proposed role:** Product/Spec Owner (member confirmation required).
 
-**Diff line candidate** (`Session02/Lab02/client/src/App.tsx`):
+**Diff line candidate** (`Session03/Lab03/client/src/App.tsx`):
 
 ```ts
-`/api/dictionary/search?q=${encodeURIComponent(dictQuery.trim())}`,
+setVocabWord(word)
 ```
 
-**Draft explanation:** Using the same `q` parameter as the backend keeps the dictionary search contract consistent and sends the request through the server proxy.
+**Draft explanation:** The save action now prefills the vocabulary form with the Japanese word read from the actual Jisho result.
 
-- [ ] Thanh Nguyên confirms she personally changed or rejected this exact line and will submit her own ticket to the LMS.
+- [ ] Member confirms personally changing or rejecting this line and submits the ticket to the LMS.

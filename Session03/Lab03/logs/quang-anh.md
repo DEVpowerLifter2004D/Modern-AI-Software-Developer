@@ -1,17 +1,17 @@
 # AI Engineering Log – Quang Anh (Nihongo Quick; proposed Security & DevOps Lead — confirm)
 
-> Individual. File: `logs/quang-anh.md` in the team repo. At least **one entry per week** from Session 3.
-> Complete and personally confirm the entry before submission. Do not claim work or checks you did not perform.
+> Draft entry based on the actual local US-02 change and the existing proxy. It does not assert that Quang Anh personally prompted, edited, or reviewed it. Confirm or replace personal details before submission.
 
-## Entry template (copy for each entry)
+## Entry
 
-### [Member: enter date] – [Member: enter task / user story]
-- **Goal:** [Member: describe your own goal.]
-- **Key prompt(s):** [Member: paste the prompt you actually used.]
-- **What the agent did:** [Member: record the actual change and commit/diff if known.]
-- **What I checked:** [Member: record only checks you personally performed.]
-- **What was wrong / what I changed:** [Member: describe your own correction, or write “Nothing” if accurate.]
-- **What I learned:** [Member: write your own learning.]
+### 2026-12-03 – Draft: US-02 Jisho response contract
+- **Goal:** Proposed responsibility: keep the Jisho integration using the backend proxy and make its response type match the provider's nested JSON.
+- **Key prompt(s):** User instruction to Codex: inspect the prepared US-02 plan and real response shape, change only the necessary type/rendering files, and leave checks for manual review. This is not attributed as Quang Anh's personal prompt.
+- **What the agent did:** Updated the server's Jisho item type to represent optional `japanese[]` entries containing `word` and `reading`. The existing proxy still uses `q`, `Accept`, `User-Agent`, and upstream status/content-type checks. Local story commit: `531e315`.
+- **What I checked:** Codex inspected the diff. No request to Jisho, automated test, build, lint, or manual API check was performed in this implementation turn. Quang Anh must record any personal checks separately.
+- **What was wrong / what I changed:** The old type described `word` and `reading` at the top level. Codex aligned it with the nested response; Quang Anh's personal contribution needs confirmation.
+- **What I learned:** Draft lesson: base provider types on the actual response contract and keep upstream failures from being parsed as valid JSON.
+- **Collaboration:** Proposed pairing with Tiến Duy on the Jisho response contract. No human review or approval is claimed here.
 
 ---
 

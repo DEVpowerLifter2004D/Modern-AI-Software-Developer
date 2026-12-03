@@ -1,13 +1,13 @@
 # Lab03 exit ticket draft — Ngọc An
 
-**Proposed role:** QA/Test Lead (confirm).
+**Proposed role:** QA/Test Lead (member confirmation required).
 
-**Diff line candidate** (`Session02/Lab02/client/src/main.tsx`):
+**Diff line candidate** (`Session03/Lab03/client/src/App.tsx`):
 
-```ts
-import App from './App'
+```tsx
+                <p style={styles.empty}>Không tìm thấy từ vựng phù hợp.</p>
 ```
 
-**Draft explanation:** The extensionless import matches the Vite/TypeScript module setup and avoids a TypeScript import-resolution error.
+**Draft explanation:** This gives the learner a clear message when a non-empty saved-vocabulary search has no matches.
 
-- [ ] Ngọc An confirms she personally changed or rejected this exact line and will submit her own ticket to the LMS.
+- [ ] Member confirms personally changing or rejecting this line and submits the ticket to the LMS.

@@ -1,18 +1,25 @@
 ## What & why
 
-**Draft PR: US-04 – Search saved vocabulary.** The current vocabulary view lists all saved entries and has no search field. This story will let the learner filter by word, reading, or meaning and clearly show a no-match state.
+Implements US-04: filter the saved vocabulary list case-insensitively by word, reading, or meaning, show a no-match message, and restore the full list when the query is cleared.
 
 ## How it was built
 
-- Agent used: Claude Code plan mode is required by the lab but is **not completed**. The local Claude CLI was checked and returned “Not logged in”; Codex prepared the plan in `plans/us-04-search-saved-vocabulary.md`.
-- Key prompt / plan summary: reuse the already-loaded vocabulary array; perform case-insensitive client-side filtering; make no API, database, or dependency changes.
-- Human plan approval: pending. No implementation has been made.
+- Agent used: Codex, following the prepared US-04 plan. The user authorized implementation. Claude Code plan mode and human pair approval are not claimed; the Claude CLI was unauthenticated.
+- Key prompt / plan summary: reuse the loaded vocabulary array; add only a small client-side filter and no-match message; do not change API, schema, dependencies, or unrelated screens.
+- Branch: `feat/us-04-search-saved-vocabulary`.
+- Story commit: `a269350d3fe226a8cb5fa845a3d9cb9cab3da3e8`.
 
 ## How it was tested
 
-- Story tests: not run; implementation is pending approval.
-- Planned manual steps: search a substring in word, reading, and meaning separately; search for a term with no match; clear the query and verify all entries return.
-- No result is claimed for these steps.
+No automated or manual verification was run for this story, per the user's instruction. Do not mark the checks below complete until they are performed.
+
+- [ ] `npm test` passes (not run in this task).
+- [ ] New/updated tests: none added, per instruction.
+- [ ] Manual test steps:
+  1. Save entries with distinct words, readings, and meanings.
+  2. Search for a substring of a word, then a reading, then a meaning; confirm only matching entries remain.
+  3. Search for an unmatched term and confirm the no-match message appears.
+  4. Clear the search field and confirm all saved entries return.
 
 ## Review checklist (reviewer)
 
@@ -20,10 +27,8 @@
 - [ ] Acceptance criteria in the PRD are met.
 - [ ] No secrets, debug leftovers, or unrelated changes are included.
 - [ ] Errors and empty-input cases are handled.
-- [ ] Another member reviewed this PR and left one question and one suggestion.
+- [ ] Another member reviewed the PR and left one question and one suggestion; both are resolved.
 
 ## Notes / trade-offs / follow-ups
 
-- Search will use the client’s existing entries; no server endpoint or schema change is planned.
-- No PR branch implementation or human review exists yet. Do not treat this draft as a completed feature PR.
-- Required separate branch name: `feat/us-04-search-saved-vocabulary`.
+- No human review, acceptance check, or merge is claimed. The team must review the branch and complete the manual steps before approval.

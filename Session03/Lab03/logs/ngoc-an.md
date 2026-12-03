@@ -1,17 +1,17 @@
 # AI Engineering Log – Ngọc An (Nihongo Quick; proposed QA/Test Lead — confirm)
 
-> Individual. File: `logs/ngoc-an.md` in the team repo. At least **one entry per week** from Session 3.
-> Complete and personally confirm the entry before submission. Do not claim work or checks you did not perform.
+> Draft entry based on the actual story plans and local diffs. It does not claim that Ngọc An ran checks. Confirm or replace personal details before submission.
 
-## Entry template (copy for each entry)
+## Entry
 
-### [Member: enter date] – [Member: enter task / user story]
-- **Goal:** [Member: describe your own goal.]
-- **Key prompt(s):** [Member: paste the prompt you actually used.]
-- **What the agent did:** [Member: record the actual change and commit/diff if known.]
-- **What I checked:** [Member: record only checks you personally performed.]
-- **What was wrong / what I changed:** [Member: describe your own correction, or write “Nothing” if accurate.]
-- **What I learned:** [Member: write your own learning.]
+### 2026-12-03 – Draft: acceptance checks for US-02 and US-04
+- **Goal:** Proposed responsibility: prepare manual checks for Jisho result rendering and saved-vocabulary search, then record only the outcomes personally observed.
+- **Key prompt(s):** User instruction to Codex: keep the prepared acceptance criteria and manual verification steps with each PR, but do not run tests, builds, or lint. This is not attributed as Ngọc An's personal prompt.
+- **What the agent did:** Recorded manual steps: search `student` and inspect Japanese form/reading/definition; match saved entries by word, reading, and meaning; inspect no-match and cleared-query states. Implemented both small UI changes on separate story branches.
+- **What I checked:** Codex reviewed the source diff only. The app was not run and no manual acceptance check or automated test was performed in this turn. Ngọc An must add results only after personally checking them.
+- **What was wrong / what I changed:** US-02 displayed top-level Jisho fields and US-04 had no search/no-match state. Codex addressed both; Ngọc An's own review and any corrections remain unconfirmed.
+- **What I learned:** Draft lesson: write a reproducible manual step for every acceptance criterion and never report an unrun check as passed.
+- **Collaboration:** Proposed coordination with both story owners to check the criteria; no team test session is claimed here.
 
 ---
 
