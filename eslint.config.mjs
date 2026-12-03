@@ -9,6 +9,8 @@ export default tseslint.config(
     files: ['client/src/**/*.{ts,tsx}', 'server/src/**/*.ts'],
     rules: {
       '@typescript-eslint/no-explicit-any': 'off',
+      // Express error handlers need a 4th parameter even when unused.
+      '@typescript-eslint/no-unused-vars': ['error', { argsIgnorePattern: '^_' }],
     },
   },
 )
