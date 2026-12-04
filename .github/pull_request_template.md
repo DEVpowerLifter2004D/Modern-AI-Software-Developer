@@ -1,3 +1,4 @@
+<!-- Save as .github/pull_request_template.md in your repo -->
 ## What & why
 Closes #<issue>. Short description of the change and the user story it implements.
 
