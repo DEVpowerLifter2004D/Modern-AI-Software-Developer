@@ -21,7 +21,7 @@ function response(body: unknown, status = 200): Response {
   } as unknown as Response
 }
 
-let fetchMock: ReturnType<typeof vi.fn>
+let fetchMock = vi.fn<Parameters<FetchLike>, ReturnType<FetchLike>>()
 
 beforeEach(() => {
   fetchMock = vi.fn(async (input: RequestInfo | URL) => {
@@ -118,5 +118,89 @@ describe('App', () => {
 
     expect(screen.getByText(/Không có từ nào khớp/)).toBeInTheDocument()
     expect(screen.queryByText('学生')).not.toBeInTheDocument()
+  })
+
+  it('marks an entry saved only after the existing add form has persisted it', async () => {
+    let entries: typeof savedEntry[] = []
+    fetchMock.mockImplementation(async (input, init) => {
+      if (String(input).startsWith('/api/dictionary/search')) {
+        return response({ data: [{ slug: 'student', word: '学生', reading: 'がくせい', meanings: ['student'] }] })
+      }
+      if (init?.method === 'POST') {
+        entries = [savedEntry]
+        return response(savedEntry, 201)
+      }
+      return response(entries)
+    })
+    render(<App />)
+    const user = userEvent.setup()
+    await user.type(screen.getByLabelText('Từ khóa tra từ điển'), 'student')
+    await user.click(screen.getByRole('button', { name: 'Tra', exact: true }))
+    await user.click(await screen.findByRole('button', { name: 'Lưu vào từ vựng' }))
+    expect(screen.getByLabelText('Từ (Kanji)')).toHaveValue('学生')
+    expect(fetchMock.mock.calls.some(([, init]) => init?.method === 'POST')).toBe(false)
+    await user.click(screen.getByRole('button', { name: 'Thêm' }))
+    await screen.findByText('student')
+    await user.click(screen.getByRole('button', { name: 'Tra từ' }))
+    expect(screen.getByRole('button', { name: 'Đã lưu' })).toBeDisabled()
+  })
+
+  it('keeps form content and exposes an error when saving fails', async () => {
+    fetchMock.mockImplementation(async (_, init) => init?.method === 'POST' ? response({}, 500) : response([]))
+    render(<App />)
+    const user = userEvent.setup()
+    await user.click(screen.getByRole('button', { name: 'Từ vựng', exact: true }))
+    await user.type(screen.getByLabelText('Từ (Kanji)'), '猫')
+    await user.type(screen.getByLabelText('Nghĩa'), 'cat')
+    await user.click(screen.getByRole('button', { name: 'Thêm' }))
+    expect(await screen.findByRole('alert')).toHaveTextContent('Không thể lưu từ vựng')
+    expect(screen.getByLabelText('Từ (Kanji)')).toHaveValue('猫')
+    expect(screen.getByLabelText('Nghĩa')).toHaveValue('cat')
+  })
+
+  it('supports keyboard answers, persistent feedback, explicit advance, score retry and restart', async () => {
+    const questions = [
+      { id: '1', word: '学生', reading: 'がくせい', options: ['cat', 'student'], correctMeaning: 'student' },
+      { id: '2', word: '猫', reading: 'ねこ', options: ['cat', 'student'], correctMeaning: 'cat' },
+    ]
+    let scoreAttempts = 0
+    fetchMock.mockImplementation(async (input) => {
+      if (String(input) === '/api/quiz') return response({ questions })
+      if (String(input) === '/api/quiz/score') {
+        scoreAttempts += 1
+        if (scoreAttempts === 1) return response({}, 500)
+        return response({ score: 1, total: 2, results: [
+          { id: '1', word: '学生', correctMeaning: 'student', selected: 'cat', correct: false },
+          { id: '2', word: '猫', correctMeaning: 'cat', selected: 'cat', correct: true },
+        ] })
+      }
+      return response([savedEntry])
+    })
+    render(<App />)
+    const user = userEvent.setup()
+    await user.click(screen.getByRole('button', { name: 'Quick Quiz', exact: true }))
+    await screen.findByText('Câu 1 / 2')
+    await user.keyboard('1')
+    expect(screen.getByRole('button', { name: /cat.*Sai/ })).toHaveClass('option--wrong')
+    expect(screen.getByRole('button', { name: /student.*Trả lời đúng/ })).toHaveClass('option--correct')
+    expect(screen.getByRole('button', { name: 'Câu tiếp' })).toHaveFocus()
+    await new Promise((resolve) => setTimeout(resolve, 1000))
+    expect(screen.getByText('Câu 1 / 2')).toBeInTheDocument()
+    await user.keyboard('{Enter}')
+    expect(screen.getByText('Câu 2 / 2')).toBeInTheDocument()
+    await user.keyboard('{ArrowRight}')
+    expect(screen.getByRole('button', { name: 'cat' })).toHaveFocus()
+    await user.keyboard('{Enter}')
+    await user.click(screen.getByRole('button', { name: 'Câu tiếp' }))
+    expect(await screen.findByRole('alert')).toHaveTextContent('Không thể chấm điểm quiz.')
+    await user.click(screen.getByRole('button', { name: 'Câu tiếp' }))
+    expect(await screen.findByText(/Bạn đạt/)).toHaveTextContent('Bạn đạt 1 / 2 điểm.')
+    const scoreCalls = fetchMock.mock.calls.filter(([url]) => String(url) === '/api/quiz/score')
+    expect(JSON.parse(String(scoreCalls[1][1]?.body))).toEqual({ answers: [
+      { id: '1', answer: 'cat' }, { id: '2', answer: 'cat' },
+    ] })
+    await user.click(screen.getByRole('button', { name: 'Làm lại' }))
+    expect(await screen.findByText('Câu 1 / 2')).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'cat' })).toBeEnabled()
   })
 })

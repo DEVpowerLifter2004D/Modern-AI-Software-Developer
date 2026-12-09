@@ -4,6 +4,8 @@ import { defineConfig, devices } from '@playwright/test'
 // run, which would make deleting it fail before the tests even start.
 const e2eDatabaseUrl = `file:./e2e-${Date.now()}.db`
 process.env.E2E_DATABASE_URL = e2eDatabaseUrl
+const clientPort = process.env.E2E_CLIENT_PORT ?? '5173'
+const clientUrl = `http://127.0.0.1:${clientPort}`
 
 export default defineConfig({
   testDir: './e2e',
@@ -12,7 +14,7 @@ export default defineConfig({
   reporter: 'list',
   globalSetup: './e2e/global-setup.ts',
   use: {
-    baseURL: 'http://127.0.0.1:5173',
+    baseURL: clientUrl,
     trace: 'on-first-retry',
   },
   projects: [{ name: 'chromium', use: { ...devices['Desktop Chrome'] } }],
@@ -25,8 +27,8 @@ export default defineConfig({
       env: { DATABASE_URL: e2eDatabaseUrl, PORT: '3000' },
     },
     {
-      command: 'npm run dev --workspace=client -- --host 127.0.0.1',
-      url: 'http://127.0.0.1:5173',
+      command: `npm run dev --workspace=client -- --host 127.0.0.1 --port ${clientPort} --strictPort`,
+      url: clientUrl,
       reuseExistingServer: !process.env.CI,
       timeout: 120_000,
     },
